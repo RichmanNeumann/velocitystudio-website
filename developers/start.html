@@ -425,6 +425,8 @@
     .footer-brand { font-size: .9rem; font-weight: 800; color: #fff; }
     .footer-brand span { color: var(--teal); }
     .footer-legal { font-size: .72rem; color: rgba(255,255,255,.24); }
+    .email-hint { font-size: .88rem; color: var(--dark); margin-top: 6px; line-height: 1.4; }
+    .email-hint button { background: none; border: 0; padding: 4px 2px; margin: -4px 0; font: inherit; font-weight: 700; color: var(--teal); text-decoration: underline; cursor: pointer; word-break: break-all; text-align: left; }
   </style>
 
   <!-- Meta Pixel -->
@@ -673,6 +675,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <label class="qual-label" for="qf-email">Email</label>
             <input id="qf-email" type="email" name="email" autocomplete="email"
                    placeholder="you@example.com" required />
+            <div class="email-hint" id="qfEmailHint" hidden></div>
           </div>
 
           <button type="submit" class="btn btn-teal btn-lg btn-full qual-submit">See available times <span class="arr">→</span></button>
@@ -872,5 +875,82 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40));
 </script>
 
+<script>
+  // ─── Email typo catch ───
+  // "Did you mean name@gmail.com?" for a near-miss of a common mail domain
+  // (gmail.con, hotmaail.com, icloud.comalic). The server also rejects any
+  // domain that cannot receive mail (api/lead-capture.js).
+  (function () {
+    var COMMON = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'aol.com', 'comcast.net', 'sbcglobal.net', 'att.net', 'live.com', 'msn.com', 'me.com', 'mac.com'];
+    // Real domains that sit close to a common one; never "correct" these.
+    var KNOWN = COMMON.concat(['ymail.com', 'rocketmail.com', 'mail.com', 'email.com', 'gmx.com', 'gmx.net', 'aim.com', 'hey.com', 'proton.me', 'pm.me', 'protonmail.com', 'googlemail.com', 'verizon.net', 'cox.net', 'charter.net', 'earthlink.net', 'bellsouth.net', 'frontier.com', 'yahoo.co.uk', 'hotmail.co.uk', 'live.co.uk', 'velocitystud.io']);
+    var TLD_FIX = { con: 'com', cmo: 'com', cpm: 'com', vom: 'com', xom: 'com', ocm: 'com', comm: 'com', coom: 'com', cim: 'com', nte: 'net', ney: 'net', nett: 'net' };
+    function dist(a, b) { // optimal string alignment distance (a swap counts as one edit)
+      var d = [], i, j;
+      for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+      for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+        var c = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+      return d[a.length][b.length];
+    }
+    // Short domains (me.com, att.net) only match a TLD slip or trailing junk, so
+    // ge.com or ama.com are not "corrected".
+    function maxDist(dom) { return dom.length >= 9 ? 2 : dom.length >= 8 ? 1 : 0; }
+    window.vsEmailSuggest = function (email) {
+      email = String(email || '').trim();
+      var at = email.lastIndexOf('@');
+      if (at < 1) return '';
+      var local = email.slice(0, at);
+      var dom = email.slice(at + 1).toLowerCase().replace(/^[.\s]+|[.,;\s]+$/g, '');
+      if (!dom || KNOWN.indexOf(dom) >= 0) return '';
+      var parts = dom.replace(/\.{2,}/g, '.').split('.');
+      var tld = parts.length > 1 ? parts.pop() : '';
+      var fixedTld = TLD_FIX[tld] ? parts.concat(TLD_FIX[tld]).join('.') : '';
+      var cands = [dom, dom.replace(/\.{2,}/g, '.')];
+      var junk = dom.match(/^(.+\.(?:com|net))[a-z]{1,8}$/); // gmail.comj, icloud.comalic
+      if (junk) cands.push(junk[1]);
+      if (fixedTld) cands.push(fixedTld);
+      for (var i = 1; i < cands.length; i++) { // a cleanup that lands on a real domain wins
+        if (KNOWN.indexOf(cands[i]) >= 0) return local + '@' + cands[i];
+      }
+      var best = '', bestD = 99;
+      cands.forEach(function (c) {
+        COMMON.forEach(function (d) {
+          var k = dist(c, d);
+          if (k <= maxDist(d) && k < bestD) { bestD = k; best = d; }
+        });
+      });
+      if (best && best !== dom) return local + '@' + best;
+      if (fixedTld && fixedTld !== dom) return local + '@' + fixedTld; // name@company.con
+      return '';
+    };
+    // Wire a hint box under an email input: shows on blur, one tap fills the field.
+    window.vsEmailAssist = function (input, hint, onAccept) {
+      if (!input || !hint) return;
+      function hide() { hint.hidden = true; hint.innerHTML = ''; }
+      input.addEventListener('input', hide);
+      input.addEventListener('blur', function () {
+        var s = window.vsEmailSuggest(input.value);
+        if (!s) { hide(); return; }
+        hint.innerHTML = '';
+        hint.appendChild(document.createTextNode('Did you mean '));
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s;
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); }); // keep the tap from blurring first
+        b.addEventListener('click', function () { input.value = s; hide(); if (onAccept) onAccept(s); });
+        hint.appendChild(b);
+        hint.appendChild(document.createTextNode('?'));
+        hint.hidden = false;
+      });
+    };
+  })();
+</script>
+<script>
+  vsEmailAssist(document.getElementById('qf-email'), document.getElementById('qfEmailHint'));
+</script>
 </body>
 </html>
