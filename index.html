@@ -307,6 +307,14 @@
     .qual-footnote { font-size: .78rem; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
     .qual-error { display: none; font-size: .88rem; color: #B5473A; background: #FBEDEB; border: 1px solid #F0C9C3; border-radius: 8px; padding: 10px 12px; }
     .qual-error.show { display: block; }
+    .field-msg { display: none; font-size: .86rem; color: #B5473A; margin-top: 6px; line-height: 1.4; }
+    .field-msg.show { display: block; }
+    .qual-field input.is-invalid { border-color: #B5473A; }
+    .email-hint { font-size: .88rem; color: var(--dark); margin-top: 6px; line-height: 1.4; }
+    .email-hint button { background: none; border: 0; padding: 4px 2px; margin: -4px 0; font: inherit; font-weight: 700; color: var(--teal); text-decoration: underline; cursor: pointer; word-break: break-all; text-align: left; }
+    .field-help { font-size: .84rem; color: var(--muted); line-height: 1.45; margin-top: -8px; }
+    .send-notice { font-size: .88rem; color: var(--dark); background: rgba(45,139,110,.07); border: 1px solid rgba(45,139,110,.25); border-radius: 10px; padding: 12px 14px; line-height: 1.5; overflow-wrap: anywhere; }
+    .qual-field-row.contact-row { align-items: start; }
     .qual-hidden { display: none !important; }
     .qual-fade-in { animation: qualFade .4s ease forwards; }
     @keyframes qualFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -1068,15 +1076,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <label class="qual-label" for="qf-name">Where should Richman send it?</label>
                 <input id="qf-name" type="text" name="name" autocomplete="name" placeholder="Full name" required />
               </div>
-              <div class="qual-field-row">
-                <div class="qual-field"><input type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" required /></div>
-                <div class="qual-field"><input type="tel" name="phone" autocomplete="tel" placeholder="Phone (optional)" aria-label="Phone, optional" /></div>
+              <div class="qual-field-row contact-row">
+                <div class="qual-field">
+                  <input id="qf-email" type="email" name="email" autocomplete="email" placeholder="Email" aria-label="Email" aria-describedby="qfEmailMsg" required />
+                  <div class="email-hint" id="qfEmailHint" hidden></div>
+                  <div class="field-msg" id="qfEmailMsg" role="alert"></div>
+                </div>
+                <div class="qual-field">
+                  <input id="qf-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="Mobile phone" aria-label="Mobile phone" aria-describedby="qfPhoneHelp qfPhoneMsg" required />
+                  <div class="field-msg" id="qfPhoneMsg" role="alert"></div>
+                </div>
               </div>
+              <p class="field-help" id="qfPhoneHelp">We will text you when your research is ready, and if our email does not reach you.</p>
               <div class="qual-field">
                 <label class="qual-label" for="qf-notes">Anything else we should know? <small>Optional. For example, how the space is laid out today.</small></label>
                 <textarea id="qf-notes" name="notes" rows="2" placeholder="e.g. Downstairs has its own entrance but shares the furnace with upstairs"></textarea>
               </div>
-              <div class="qual-error" id="qualError2">Please pick at least one thing that would help, answer the timing questions, say who you are on the project, and add your name and a valid email.</div>
+              <div class="qual-error" id="qualError2">Please pick at least one thing that would help, answer the timing questions, say who you are on the project, and add your name, a valid email, and a phone number.</div>
+              <p class="send-notice" id="qualSendNotice">Within a few minutes of sending this, you will get an email and a text from Richman at Velocity Studio. The email comes from <b>richman.neumann@velocitystud.io</b>, and the text comes from <b style="white-space:nowrap">(510) 447-5601</b>. If the email does not show up, please check your spam or promotions folder.</p>
               <div class="qual-nav">
                 <button type="button" class="btn btn-ghost" data-back="1">Back</button>
                 <button type="submit" class="btn btn-teal btn-lg">Send me my rundown <span class="arr">→</span></button>
@@ -1091,7 +1108,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <span class="qual-eyebrow">Got it</span>
           <h3 class="qual-title" id="qualSentTitle">Thanks. Richman is on it.</h3>
           <p class="qual-sub" style="margin-bottom:12px" id="qualSentBody">We are researching your parcel and your city's rules now. Richman will email <b id="qualSentEmail">you</b> with our price, the city's fees, a construction ballpark, and your path to permit, usually within one business day.</p>
-          <p class="qual-sub" style="margin-bottom:12px" id="qualSentHeadsUp">Within a few minutes you will get an email from <b>richman.neumann@velocitystud.io</b> with a couple of quick questions<span id="qualSentText">, and a text from <b>(510) 447-5601</b></span>. If the email is not in your inbox, please check your junk or promotions folder and add Richman to your contacts, so the full rundown reaches you.</p>
+          <p class="qual-sub" style="margin-bottom:12px" id="qualSentHeadsUp">Within a few minutes you will get an email and a text from Richman at Velocity Studio. The email comes from <b>richman.neumann@velocitystud.io</b> with a couple of quick questions, and the text comes from <b style="white-space:nowrap">(510) 447-5601</b>. If the email does not show up, please check your spam or promotions folder and add Richman to your contacts, so the full rundown reaches you.</p>
           <div class="qual-nav qual-hidden" id="qualSentPro"><a class="btn btn-teal" href="https://calendly.com/richman-neumann-velocitystud/15min-discovery-chat" target="_blank" rel="noopener">Book 15 minutes with Richman <span class="arr">→</span></a></div>
           <p class="qual-footnote" style="text-align:left" id="qualSentFoot">Want to talk sooner? <a href="https://calendly.com/richman-neumann-velocitystud/15min-discovery-chat" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Book 15 minutes with Richman</a>.</p>
         </div>
@@ -1106,6 +1123,80 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+<script>
+  // ─── Email typo catch ───
+  // "Did you mean name@gmail.com?" for a near-miss of a common mail domain
+  // (gmail.con, hotmaail.com, icloud.comalic). The server also rejects any
+  // domain that cannot receive mail (api/lead-capture.js).
+  (function () {
+    var COMMON = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'aol.com', 'comcast.net', 'sbcglobal.net', 'att.net', 'live.com', 'msn.com', 'me.com', 'mac.com'];
+    // Real domains that sit close to a common one; never "correct" these.
+    var KNOWN = COMMON.concat(['ymail.com', 'rocketmail.com', 'mail.com', 'email.com', 'gmx.com', 'gmx.net', 'aim.com', 'hey.com', 'proton.me', 'pm.me', 'protonmail.com', 'googlemail.com', 'verizon.net', 'cox.net', 'charter.net', 'earthlink.net', 'bellsouth.net', 'frontier.com', 'yahoo.co.uk', 'hotmail.co.uk', 'live.co.uk', 'velocitystud.io']);
+    var TLD_FIX = { con: 'com', cmo: 'com', cpm: 'com', vom: 'com', xom: 'com', ocm: 'com', comm: 'com', coom: 'com', cim: 'com', nte: 'net', ney: 'net', nett: 'net' };
+    function dist(a, b) { // optimal string alignment distance (a swap counts as one edit)
+      var d = [], i, j;
+      for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+      for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+      for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+        var c = a[i - 1] === b[j - 1] ? 0 : 1;
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+      return d[a.length][b.length];
+    }
+    // Short domains (me.com, att.net) only match a TLD slip or trailing junk, so
+    // ge.com or ama.com are not "corrected".
+    function maxDist(dom) { return dom.length >= 9 ? 2 : dom.length >= 8 ? 1 : 0; }
+    window.vsEmailSuggest = function (email) {
+      email = String(email || '').trim();
+      var at = email.lastIndexOf('@');
+      if (at < 1) return '';
+      var local = email.slice(0, at);
+      var dom = email.slice(at + 1).toLowerCase().replace(/^[.\s]+|[.,;\s]+$/g, '');
+      if (!dom || KNOWN.indexOf(dom) >= 0) return '';
+      var parts = dom.replace(/\.{2,}/g, '.').split('.');
+      var tld = parts.length > 1 ? parts.pop() : '';
+      var fixedTld = TLD_FIX[tld] ? parts.concat(TLD_FIX[tld]).join('.') : '';
+      var cands = [dom, dom.replace(/\.{2,}/g, '.')];
+      var junk = dom.match(/^(.+\.(?:com|net))[a-z]{1,8}$/); // gmail.comj, icloud.comalic
+      if (junk) cands.push(junk[1]);
+      if (fixedTld) cands.push(fixedTld);
+      for (var i = 1; i < cands.length; i++) { // a cleanup that lands on a real domain wins
+        if (KNOWN.indexOf(cands[i]) >= 0) return local + '@' + cands[i];
+      }
+      var best = '', bestD = 99;
+      cands.forEach(function (c) {
+        COMMON.forEach(function (d) {
+          var k = dist(c, d);
+          if (k <= maxDist(d) && k < bestD) { bestD = k; best = d; }
+        });
+      });
+      if (best && best !== dom) return local + '@' + best;
+      if (fixedTld && fixedTld !== dom) return local + '@' + fixedTld; // name@company.con
+      return '';
+    };
+    // Wire a hint box under an email input: shows on blur, one tap fills the field.
+    window.vsEmailAssist = function (input, hint, onAccept) {
+      if (!input || !hint) return;
+      function hide() { hint.hidden = true; hint.innerHTML = ''; }
+      input.addEventListener('input', hide);
+      input.addEventListener('blur', function () {
+        var s = window.vsEmailSuggest(input.value);
+        if (!s) { hide(); return; }
+        hint.innerHTML = '';
+        hint.appendChild(document.createTextNode('Did you mean '));
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s;
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); }); // keep the tap from blurring first
+        b.addEventListener('click', function () { input.value = s; hide(); if (onAccept) onAccept(s); });
+        hint.appendChild(b);
+        hint.appendChild(document.createTextNode('?'));
+        hint.hidden = false;
+      });
+    };
+  })();
+</script>
 <script>
   // ─── Homepage project form ───
   // Two screens, no Calendly gate: every California submission goes to
@@ -1147,7 +1238,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (!form) return;
     var bar = document.getElementById('qualProgress');
     var stepLabel = document.getElementById('qualStepLabel');
-    var STEP_FIELDS = { 1: ['street', 'city', 'state', 'owns', 'project_type', 'detail', 'stories', 'size_text', 'sewer'], 2: ['help', 'start', 'blocker', 'persona', 'name', 'email'] };
+    var STEP_FIELDS = { 1: ['street', 'city', 'state', 'owns', 'project_type', 'detail', 'stories', 'size_text', 'sewer'], 2: ['help', 'start', 'blocker', 'persona', 'name', 'email', 'phone'] };
     var ALL = ['street', 'apn', 'sewer', 'city', 'state', 'owns', 'project_type', 'detail', 'stories', 'size_text', 'scope_text', 'start', 'blocker', 'persona', 'name', 'email', 'phone', 'notes'];
 
     function val(k) { var fd = new FormData(form); return ((fd.get(k) || '') + '').trim(); }
@@ -1183,10 +1274,44 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (k === 'detail') return !!detailGroup() && !val('detail');
         if (k === 'stories') return needsStories() && !val('stories');
         if (k === 'help') return !vals('help').length;
-        if (k === 'email') return val('email').indexOf('@') < 0;
+        if (k === 'email') return !emailOk(val('email'));
+        if (k === 'phone') return !phoneOk(val('phone'));
         return !val(k);
       });
     }
+    // Mirrors validateContact in api/lead-capture.js (which also checks the
+    // email domain can receive mail).
+    function emailOk(s) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(s); }
+    function phoneOk(s) {
+      var digits = s.replace(/\D/g, '');
+      if (/^\s*\+/.test(s)) return digits.length >= 8 && digits.length <= 15 && digits.charAt(0) !== '0';
+      if (digits.length === 11 && digits.charAt(0) === '1') digits = digits.slice(1);
+      return digits.length === 10 && /^[2-9]\d{2}[2-9]/.test(digits);
+    }
+    var FIELD_MSG = {
+      email: 'Please enter a full email address, like name@gmail.com.',
+      phone_missing: 'Please add a phone number so we can text you.',
+      phone_bad: 'Please enter a 10-digit phone number, or a number that starts with + and a country code.'
+    };
+    function setFieldMsg(field, text) {
+      var box = document.getElementById(field === 'email' ? 'qfEmailMsg' : 'qfPhoneMsg');
+      var input = form.querySelector('[name="' + field + '"]');
+      if (box) { box.textContent = text || ''; box.classList.toggle('show', !!text); }
+      if (input) { input.classList.toggle('is-invalid', !!text); if (text) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
+    }
+    function syncContactMsgs(missing) {
+      setFieldMsg('email', missing.indexOf('email') >= 0 && val('email') ? FIELD_MSG.email : '');
+      setFieldMsg('phone', missing.indexOf('phone') < 0 ? '' : (val('phone') ? FIELD_MSG.phone_bad : FIELD_MSG.phone_missing));
+    }
+    vsEmailAssist(form.querySelector('[name="email"]'), document.getElementById('qfEmailHint'), function () {
+      setFieldMsg('email', '');
+      var p = form.querySelector('[name="phone"]');
+      if (p && !p.value) p.focus();
+    });
+    ['email', 'phone'].forEach(function (k) {
+      var el = form.querySelector('[name="' + k + '"]');
+      if (el) el.addEventListener('input', function () { setFieldMsg(k, ''); });
+    });
     function showStep(n) {
       form.querySelectorAll('.qstep').forEach(function (fs) { fs.classList.toggle('on', fs.dataset.step === String(n)); });
       if (bar) bar.style.width = (n / 2 * 100) + '%';
@@ -1195,7 +1320,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     function flagError(step, missing) {
       var box = document.getElementById('qualError' + step);
-      if (box) box.classList.toggle('show', missing.length > 0);
+      if (step === 2) syncContactMsgs(missing);
+      // Contact problems are explained next to the field; the summary box is for the rest.
+      var others = step === 2 ? missing.filter(function (k) { return k !== 'email' && k !== 'phone' || (k === 'email' && !val('email')); }) : missing;
+      if (box) box.classList.toggle('show', others.length > 0);
       if (box && step === 1) box.textContent = missing[0] === 'street' && (val('street') || noStreet())
         ? (noStreet() ? 'Please enter the parcel number (APN) from your property tax bill.' : 'Please enter the house number and street, or check the box if the lot has no address yet.')
         : 'Please answer every question in this step.';
@@ -1274,18 +1402,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       var inCA = d.state === 'CA';
       var score = ftScore(d), tier = ftTier(d);
-
-      // Meta: every California submit is a SubmitApplication (cheap signal, for
-      // reporting). Lead fires only for ready-now leads, with a dollar value, so
-      // an ad set optimizing on Lead learns from projects, not form fills. The
-      // next rung (Richman moves the deal to Engaged in Pipedrive) is sent
-      // server-side by api/pd-meta-webhook.js.
       var value = ftValue(d);
-      if (inCA && typeof fbq === 'function') {
-        fbq('track', 'SubmitApplication', { content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start });
-        if (tier === 'high') fbq('track', 'Lead', { value: value, currency: 'USD', content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start });
+
+      // Wait for the server's contact check (bad email domain or phone comes back
+      // as a 400 with the field), but never longer than WAIT_MS: a slow or failed
+      // request still counts as sent, and the request keeps going in the background.
+      var WAIT_MS = 6000;
+      var btn = form.querySelector('button[type="submit"]');
+      var btnHtml = btn ? btn.innerHTML : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+      var settled = false;
+      function settle(reject) {
+        if (settled) return;
+        settled = true;
+        if (reject && reject.field) {
+          sent = false;
+          if (btn) { btn.disabled = false; btn.innerHTML = btnHtml; }
+          setFieldMsg(reject.field === 'phone' ? 'phone' : 'email', reject.error || FIELD_MSG.email);
+          var bad = form.querySelector('[name="' + (reject.field === 'phone' ? 'phone' : 'email') + '"]');
+          if (bad) { bad.focus({ preventScroll: true }); bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          if (typeof gtag === 'function') gtag('event', 'qualify_contact_rejected', { field: reject.field });
+          return;
+        }
+        finish();
       }
-      if (typeof gtag === 'function') gtag('event', inCA ? 'qualify_form_submit' : 'qualify_out_of_state', { lead_score: score, lead_tier: tier, lead_value: value, persona: d.persona, project_type: d.project_type, start: d.start, blocker: d.blocker, owns: d.owns, state: d.state, help: d.help.join(',') });
+      setTimeout(function () { settle(null); }, WAIT_MS);
 
       var fbc = getCookie('_fbc');
       if (!fbc) { var fid = new URLSearchParams(location.search).get('fbclid'); if (fid) fbc = 'fb.1.' + Date.now() + '.' + fid; }
@@ -1302,26 +1443,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           fbp: getCookie('_fbp'), fbc: fbc, lead_created_at: String(Math.floor(Date.now() / 1000)),
           utm_source: attr.utm_source || '', utm_medium: attr.utm_medium || '', utm_campaign: attr.utm_campaign || '', utm_content: attr.utm_content || ''
         })
-      }).catch(function () {});
+      }).then(function (r) {
+        if (r.status !== 400) return null;
+        return r.json().catch(function () { return null; });
+      }).catch(function () { return null; }).then(settle);
 
-      if (!inCA) {
-        var el = document.getElementById('qualOosState');
-        if (el) el.textContent = STATE_NAME[d.state] || 'another state';
-        var em = document.getElementById('qualOosEmail');
-        if (em) em.textContent = 'We have your email as ' + d.email + '.';
-        show('qualOutOfStateCard');
-      } else {
-        var first = (d.name.split(/\s+/)[0] || '');
-        var pro = d.persona === 'builder' || d.persona === 'developer';
-        document.getElementById('qualSentTitle').textContent = 'Thanks' + (first ? ', ' + first : '') + (pro ? '. Let\'s talk this week.' : '. Richman is on it.');
-        document.getElementById('qualSentEmail').textContent = d.email;
-        if (!(d.phone || '').replace(/\D/g, '')) document.getElementById('qualSentText').style.display = 'none';
-        if (pro) {
-          document.getElementById('qualSentBody').innerHTML = 'We are researching the parcel now and Richman will email <b>' + d.email.replace(/[<>&]/g, '') + '</b> with price and path to permit. For builders and developers he would rather hear the project first: unit count, lots, and your schedule. Grab 15 minutes.';
-          document.getElementById('qualSentPro').classList.remove('qual-hidden');
-          document.getElementById('qualSentFoot').classList.add('qual-hidden');
+      function finish() {
+        // Meta: every California submit is a SubmitApplication (cheap signal, for
+        // reporting). Lead fires only for ready-now leads, with a dollar value, so
+        // an ad set optimizing on Lead learns from projects, not form fills. The
+        // next rung (Richman moves the deal to Engaged in Pipedrive) is sent
+        // server-side by api/pd-meta-webhook.js.
+        if (inCA && typeof fbq === 'function') {
+          fbq('track', 'SubmitApplication', { content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start });
+          if (tier === 'high') fbq('track', 'Lead', { value: value, currency: 'USD', content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start });
         }
-        show('qualSentCard');
+        if (typeof gtag === 'function') gtag('event', inCA ? 'qualify_form_submit' : 'qualify_out_of_state', { lead_score: score, lead_tier: tier, lead_value: value, persona: d.persona, project_type: d.project_type, start: d.start, blocker: d.blocker, owns: d.owns, state: d.state, help: d.help.join(',') });
+
+        if (!inCA) {
+          var el = document.getElementById('qualOosState');
+          if (el) el.textContent = STATE_NAME[d.state] || 'another state';
+          var em = document.getElementById('qualOosEmail');
+          if (em) em.textContent = 'We have your email as ' + d.email + '.';
+          show('qualOutOfStateCard');
+        } else {
+          var first = (d.name.split(/\s+/)[0] || '');
+          var pro = d.persona === 'builder' || d.persona === 'developer';
+          document.getElementById('qualSentTitle').textContent = 'Thanks' + (first ? ', ' + first : '') + (pro ? '. Let\'s talk this week.' : '. Richman is on it.');
+          document.getElementById('qualSentEmail').textContent = d.email;
+          if (pro) {
+            document.getElementById('qualSentBody').innerHTML = 'We are researching the parcel now and Richman will email <b>' + d.email.replace(/[<>&]/g, '') + '</b> with price and path to permit. For builders and developers he would rather hear the project first: unit count, lots, and your schedule. Grab 15 minutes.';
+            document.getElementById('qualSentPro').classList.remove('qual-hidden');
+            document.getElementById('qualSentFoot').classList.add('qual-hidden');
+          }
+          show('qualSentCard');
+        }
       }
     });
   })();

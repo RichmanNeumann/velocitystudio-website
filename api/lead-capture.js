@@ -16,6 +16,68 @@
 
 const https = require('https');
 const crypto = require('crypto');
+const dns = require('dns');
+
+// ─── Contact checks, run BEFORE any Pipedrive write ─────────────────────────
+// Email: well-formed, and the domain must accept mail (an MX record, or an A/AAAA
+// record when there is no MX). A null MX ("." per RFC 7505) means the domain
+// refuses mail. Any DNS trouble other than a definite "no such domain / no
+// record" answer (timeouts, SERVFAIL, refused) passes the email: a slow DNS
+// server must never cost us a lead.
+// Phone: required on the homepage form; 10 US digits after stripping formatting
+// (a leading 1 is dropped), or a + number with 8 to 15 digits.
+const DNS_TIMEOUT_MS = 2500;
+const DNS_DEFINITE = new Set(['ENOTFOUND', 'ENODATA', 'NXDOMAIN', 'ENONAME']);
+const ERR_EMAIL_FORMAT = 'Please enter a full email address, like name@gmail.com.';
+const ERR_EMAIL_DOMAIN = 'This email domain does not accept mail. Please check the spelling.';
+const ERR_PHONE_MISSING = 'Please add a phone number so we can text you.';
+const ERR_PHONE_BAD = 'Please enter a 10-digit phone number, or a number that starts with + and a country code.';
+
+function phoneOk(raw) {
+  const s = String(raw || '').trim();
+  const digits = s.replace(/\D/g, '');
+  if (s.startsWith('+')) return digits.length >= 8 && digits.length <= 15 && !digits.startsWith('0');
+  const ten = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
+  return ten.length === 10 && /^[2-9]\d{2}[2-9]/.test(ten);
+}
+
+// Resolves to 'ok' | 'no_mail' | 'unknown' (unknown = fail open).
+async function domainAcceptsMail(domain, resolver) {
+  const r = resolver || new dns.promises.Resolver({ timeout: 1500, tries: 1 });
+  const definite = (e) => e && DNS_DEFINITE.has(e.code);
+  const work = (async () => {
+    try {
+      const mx = await r.resolveMx(domain);
+      if (mx && mx.length) return mx.every((m) => !m.exchange || m.exchange === '.') ? 'no_mail' : 'ok';
+    } catch (e) {
+      if (!definite(e)) return 'unknown';
+      if (e.code === 'ENOTFOUND' || e.code === 'NXDOMAIN') return 'no_mail'; // the domain does not exist
+    }
+    // Domain exists but has no MX: mail falls back to its address record.
+    for (const fn of ['resolve4', 'resolve6']) {
+      try { const a = await r[fn](domain); if (a && a.length) return 'ok'; }
+      catch (e) { if (!definite(e)) return 'unknown'; }
+    }
+    return 'no_mail';
+  })();
+  let timer;
+  const timeout = new Promise((resolve) => { timer = setTimeout(() => resolve('unknown'), DNS_TIMEOUT_MS); });
+  try { return await Promise.race([work, timeout]); } finally { clearTimeout(timer); }
+}
+
+// Returns null when the contact details pass, else { field, error, reason }.
+async function validateContact(b, opts) {
+  const o = opts || {};
+  const email = String(b.email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) return { field: 'email', error: ERR_EMAIL_FORMAT, reason: 'format' };
+  const domain = email.slice(email.lastIndexOf('@') + 1);
+  const mail = await domainAcceptsMail(domain, o.resolver);
+  if (mail === 'no_mail') return { field: 'email', error: ERR_EMAIL_DOMAIN, reason: 'no_mx' };
+  const phone = String(b.phone || '').trim();
+  if (o.phoneRequired && !phone) return { field: 'phone', error: ERR_PHONE_MISSING, reason: 'phone_missing' };
+  if (phone && !phoneOk(phone)) return { field: 'phone', error: ERR_PHONE_BAD, reason: 'phone_bad' };
+  return null;
+}
 
 const PD_TOKEN = process.env.PIPEDRIVE_TOKEN;
 const RESEND_KEY = process.env.RESEND_API_KEY;                       // optional; email no-ops until set
@@ -194,11 +256,21 @@ module.exports = async (req, res) => {
 
   const b = await readBody(req);
   const email = (b.email || '').trim().toLowerCase();
-  if (!email || !email.includes('@')) { res.statusCode = 400; return res.end(JSON.stringify({ ok: false, error: 'email required' })); }
 
   // Which caller: fast-track homeowner form, developer form, or legacy /start
   // (which sends only a precomputed lead_quality).
   const fast = isFastTrack(b);
+
+  // Reject a bad email or phone before anything is written. The homepage form
+  // requires a phone; the legacy Calendly-gate pages send only an email.
+  const invalid = await validateContact(b, { phoneRequired: fast });
+  if (invalid) {
+    console.log('lead-capture rejected', JSON.stringify({ field: invalid.field, reason: invalid.reason, domain: email.split('@')[1] || '' }));
+    res.statusCode = 400;
+    res.setHeader('Content-Type', 'application/json');
+    return res.end(JSON.stringify({ ok: false, field: invalid.field, error: invalid.error }));
+  }
+
   const outside = fast && outsideCalifornia(b);
   const hasDev = !fast && !!(b.role && b.size);
   const hasRaw = fast || hasDev;
@@ -332,3 +404,8 @@ module.exports = async (req, res) => {
     return res.end(JSON.stringify({ ok: false, error: String(e), diag }));
   }
 };
+
+// Exposed for local tests (Vercel uses the default export only).
+module.exports.validateContact = validateContact;
+module.exports.domainAcceptsMail = domainAcceptsMail;
+module.exports.phoneOk = phoneOk;
