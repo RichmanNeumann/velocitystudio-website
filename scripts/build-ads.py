@@ -191,7 +191,7 @@ def card_text(w, h, headline, sub=None, bg=DARK, eyebrow=None, accent=GOLD_LT, c
     return img
 
 
-def card_spectrum(w, h, title, left=('500 sq ft ADU', '5 business days · $6,000'), right=('4,000 sq ft house', '10 business days · $20,000'), sub=None, tiles=None, cta=None, url=None, bg=DARK):
+def card_spectrum(w, h, title, left=('500 sq ft ADU', '5 business days · from $6,000'), right=('4,000 sq ft house', '10 business days · from $17,000'), sub=None, tiles=None, cta=None, url=None, bg=DARK):
     img = canvas(w, h, bg); d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = safe(w, h)
     y = y0 + 10
@@ -291,9 +291,9 @@ def build_V2(ratio):
 
 def build_I1(ratio):
     w, h = RATIOS[ratio]
-    adu = card_spectrum(w, h, '$6,000 and 5 days for a small ADU.', sub='Flat prices by size. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(2), HG(3), HG(8)], cta='See if you qualify', url=URL)
+    adu = card_spectrum(w, h, 'From $6,000 and 5 days for a small ADU.', sub='Fixed fee by size and location. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(2), HG(3), HG(8)], cta='See if you qualify', url=URL)
     save(adu, OUT / f'I1-adu-{ratio}.jpg')
-    house = card_spectrum(w, h, '$20,000 and 10 days for a large home.', sub='Flat prices by size. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(14), HG(11), HG(22)], cta='See if you qualify', url=URL)
+    house = card_spectrum(w, h, 'From $17,000 and 10 days for a large home.', sub='Fixed fee by size and location. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(14), HG(11), HG(22)], cta='See if you qualify', url=URL)
     save(house, OUT / f'I1-house-{ratio}.jpg')
 
 
@@ -333,12 +333,12 @@ def big_caption(w, h, lines, pos='top', accent_last=True):
         size -= 2; f = font(size)
     lh = int(size * 1.08)
     block = lh * len(lines)
-    band_h = block + int(h * 0.16)
+    band_h = block + int(h * 0.16) + (0 if pos == 'top' else (h - y1) + int(h * 0.06))
     band = Image.new('RGBA', (w, band_h), (0, 0, 0, 0))
     bd = ImageDraw.Draw(band)
     for i in range(band_h):
         t = (band_h - i) / band_h if pos == 'top' else i / band_h
-        bd.line([(0, i), (w, i)], fill=(12, 12, 12, int(190 * min(1, t * 1.6))))
+        bd.line([(0, i), (w, i)], fill=(12, 12, 12, int((190 if pos == 'top' else 235) * min(1, t * (1.6 if pos == 'top' else 4.5)))))
     by = 0 if pos == 'top' else h - band_h
     img.alpha_composite(band, (0, by))
     y = y0 + int(h * 0.02) if pos == 'top' else y1 - block - int(h * 0.02)
@@ -419,14 +419,65 @@ def build_E(ratio):
              'Talk to Richman', 'E-builder', bg=FOREST)
 
 
-BUILDERS = {'V1': build_V1, 'V2': build_V2, 'I1': build_I1, 'I2': build_I2, 'C': build_C, 'D': build_D, 'E': build_E}
+# ─── round four (Dec 2): conversions and remodels, high-home-value zips ──────
+# Same cadence as C. No dollar figure on screen: fees follow local market rates,
+# and the ads run where the range sits at its upper end.
+OUT4 = ROOT / 'ads' / 'round4'
+R4_FEES = 'Business days count from the day we start. Fees follow local market rates. Your free rundown gives the exact fee for your address.'
+
+
+def round4(ratio, tag, scenes, headline, sub):
+    w, h = RATIOS[ratio]; segs = []
+    p = TMP / f'{tag}-{ratio}'; p.mkdir(exist_ok=True)
+    for i, (photo, lines, dur, pos) in enumerate(scenes, 1):
+        segs.append(scene(p, f's{i}', photo, lines, dur, w, h, pos=pos))
+    save(card_text(w, h, headline, sub=sub, cta='See if you qualify', url=R4_URL, bg=FOREST), p / 'end.png')
+    seg_from_png(p / 'end.png', 3.5, p / 'send.mp4', w, h); segs.append(p / 'send.mp4')
+    concat(segs, OUT4 / f'{tag}-{ratio}.mp4')
+
+
+R4_URL = 'velocitystud.io'
+
+
+def build_G(ratio):
+    """Ad G: the garage is already built. Garage-to-ADU conversion."""
+    round4(ratio, 'G-garage', [
+        (HOME / 'ad-g-garage.jpg', ['Your garage is', 'already built.'], 4.0, 'top'),
+        (HOME / 'ad-g-inside.jpg', ['Permit-ready ADU plans', 'in 5 business days.'], 5.0, 'top'),
+        (HOME / 'ad-c-stamp.jpg', ['Stamped by a California', 'licensed architect.'], 4.0, 'top'),
+    ], 'No new foundation to pour.',
+        'We tell you in our first email if your lot needs a survey or soils report. ' + R4_FEES)
+
+
+def build_H(ratio):
+    """Ad H: room for family, inside the walls you already have. Interior ADU conversion."""
+    round4(ratio, 'H-family', [
+        (HOME / 'ad-h-family.jpg', ['Room for', 'family.'], 4.0, 'top'),
+        (HOME / 'ad-h-basement.jpg', ['Inside the walls', 'you already have.'], 5.0, 'top'),
+        (HOME / 'ad-c-stamp.jpg', ['Permit-ready in', '5 business days.'], 4.0, 'top'),
+    ], 'An interior ADU, permit-ready.',
+        'Conversions inside your existing walls across California. Structural, MEP and Title 24 included. ' + R4_FEES)
+
+
+def build_R(ratio):
+    """Ad R: walls coming out? Remodel permit set in 7 business days."""
+    round4(ratio, 'R-remodel', [
+        (HOME / 'ad-r-studs.jpg', ['Walls', 'coming out?'], 4.0, 'top'),
+        (HOME / 'ad-r-plans.jpg', ['Stamped remodel plans', 'in 7 business days.'], 5.0, 'bottom'),
+        (HOME / 'ad-c-stamp.jpg', ['Structural, MEP and', 'Title 24 included.'], 4.0, 'top'),
+    ], 'Tired of waiting on remodel drawings?',
+        'Kitchens, baths and moved walls across California, drawn, engineered and stamped by one team. ' + R4_FEES)
+
+
+BUILDERS = {'V1': build_V1, 'V2': build_V2, 'I1': build_I1, 'I2': build_I2, 'C': build_C, 'D': build_D, 'E': build_E,
+            'G': build_G, 'H': build_H, 'R': build_R}
 
 if __name__ == '__main__':
-    OUT.mkdir(parents=True, exist_ok=True); OUT3.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True); OUT3.mkdir(parents=True, exist_ok=True); OUT4.mkdir(parents=True, exist_ok=True)
     wanted = sys.argv[1:] or list(BUILDERS)
     for k in wanted:
         for ratio in RATIOS:
             BUILDERS[k](ratio)
             print('built', k, ratio, flush=True)
-    for f in sorted(list(OUT.iterdir()) + list(OUT3.iterdir())):
+    for f in sorted(list(OUT.iterdir()) + list(OUT3.iterdir()) + list(OUT4.iterdir())):
         print(f'  {f.name:22s} {f.stat().st_size // 1024:6d} KB')

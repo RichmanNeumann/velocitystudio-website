@@ -1,5 +1,7 @@
 # Week-one ad kit · copy sheet
 
+Pricing note (2026-12-02): fees now follow local market rates (sales decision D33), so every price below is a range or a "from" price that matches the website. The ads that ran with the old fixed fees (I1-adu, V1) were paused on 2026-12-02 and replaced in round four (`ads/round4/copy-sheet.md`).
+
 Files in this folder: `V1-*.mp4`, `V2-*.mp4`, `I1-adu-*.jpg`, `I1-house-*.jpg`, `I2-*.jpg`, each in `4x5` (1080x1350, feed), `9x16` (1080x1920, Reels and Stories), `1x1` (1080x1080). Videos are H.264, muted, captions burned in; V1 is 13 s, V2 is 12.5 s.
 
 ## Campaign setup (same for all four)
@@ -17,7 +19,7 @@ Files in this folder: `V1-*.mp4`, `V2-*.mp4`, `I1-adu-*.jpg`, `I1-house-*.jpg`, 
 
 - Primary text: Waiting months for drawings? We deliver full permit sets for ADUs and homes under 3,000 sq ft in one to two weeks, priced by size from $6,000 and stamped by a California licensed architect. Two minutes to see if your lot qualifies.
 - Headline: Permit plans in days, not months.
-- Description: ADUs from $6,000. Homes from $15,000.
+- Description: ADUs from $6,000. Homes from $12,800. Fees follow local market rates.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=V1
 - On-screen beats: 0-1.5 s hero grid scroll, "Permit-ready in 5 days." · 1.5-3.5 s "Waiting months for drawings?" · 3.5-6.5 s live-session clip, the solution line · 6.5-8.5 s price spectrum, "From $6,000." · 8.5-10.5 s sheet stack, "Every sheet the city asks for." · 10.5-13 s CTA.
 
@@ -31,16 +33,16 @@ Files in this folder: `V1-*.mp4`, `V2-*.mp4`, `I1-adu-*.jpg`, `I1-house-*.jpg`, 
 
 ## I1-adu · Price-and-days ladder, ADU end (image)
 
-- Primary text: Getting quotes that take a meeting to produce? Full permit sets for ADUs and homes under 3,000 sq ft, in one to two weeks. Flat prices by size, days by size, stamped by a California licensed architect with structural, MEP, and Title 24 included.
-- Headline: Fixed-fee permits, $6K to $20K.
-- Description: Small ADU: 5 business days, $6,000.
+- Primary text: Getting quotes that take a meeting to produce? Full permit sets for ADUs and homes under 3,000 sq ft, in one to two weeks. Fixed fee by size and location, days by size, stamped by a California licensed architect with structural, MEP, and Title 24 included.
+- Headline: Fixed fee for your property, from $6K.
+- Description: Small ADU: 5 business days, $6,000 to $8,100.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=I1-adu
 
 ## I1-house · Price-and-days ladder, house end (image)
 
 - Primary text: same as I1-adu.
-- Headline: Fixed-fee permits, $6K to $20K.
-- Description: Large home: 10 business days, $20,000.
+- Headline: Fixed fee for your property, from $6K.
+- Description: Large home: 10 business days, $17,000 to $26,900.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=I1-house
 
 ## I2 · 60 days versus 5 (image)

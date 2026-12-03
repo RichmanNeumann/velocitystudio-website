@@ -234,3 +234,25 @@ Documentary photograph, full-frame camera, 35mm lens, overcast midday light, sli
 
 ### ad-e-builder.jpg · 4:5
 Documentary photograph, full-frame camera, 35mm lens, late afternoon sun. A builder in his forties, hi-vis vest over a grey hoodie, stands at the open tailgate of a white pickup with a rolled plan set under one arm and a phone in the other hand, looking at the camera and half-smiling as if mid-call. Behind him, two freshly framed single-story houses of the same design on adjacent lots in a new California subdivision, a third lot still bare dirt, blue sky. The lower third of the frame is the tailgate and gravel in shadow so copy can be laid over it. No text, logos, or watermarks. True-to-life colors. 4:5 aspect.
+
+## Round four (2026-12-02): conversions and remodels for owners in high-home-value California zips
+
+Same cadence as ad C (three photographed scenes, big captions, end card). Settings are real-looking established California neighborhoods (Peninsula, South Bay, Westside LA, Marin), lived-in, not showy. People are illustrative, never presented as clients.
+
+### ad-g-garage.jpg · 9:16
+Architectural photograph at dusk, full-frame camera, 24mm tilt-shift lens, straight verticals, vertical framing. A detached one-car garage behind a 1950s single-story California ranch house in an established Peninsula neighborhood, freshly converted into a small backyard cottage: the old roll-up door replaced by a wide black-framed glass door and a window wall, warm interior light glowing, a small concrete patio with two chairs, a lemon tree and a wooden fence, the main house's back corner at frame edge. The cottage sits in the middle of the frame with dusky blue sky above and patio below so text can sit at the top and bottom. True-to-life colors, no people, no text, logos, or watermarks. 9:16 aspect.
+
+### ad-g-inside.jpg · 9:16
+Documentary interior photograph, full-frame camera, 28mm lens, soft daylight through a large glass door, vertical framing. Inside a converted one-car garage that is now a bright studio: pale oak floor, white walls, a compact kitchenette along one wall, a made bed with a linen throw, the original exposed ceiling joists painted white. A woman in her sixties in a cardigan sets a mug on the counter, relaxed, looking out the glass door, a younger man carrying a small box in behind her as if helping her move in. Their figures sit in the middle third of the frame with ceiling above and floor below for text. No legible text, logos, or watermarks. True-to-life colors. 9:16 aspect.
+
+### ad-h-family.jpg · 9:16
+Documentary photograph, full-frame camera, 35mm lens, warm late-afternoon window light, vertical framing. In a California family home, a grandfather in his seventies sits on a low couch in a converted ground-floor suite reading a picture book with a five-year-old granddaughter, a doorway behind them shows a small private bathroom with white tile, a separate exterior door with a glass panel. Calm, real, unposed. Their figures sit in the middle third of the frame with soft wall above and rug below for text. No legible text, logos, or watermarks. True-to-life colors. 9:16 aspect.
+
+### ad-h-basement.jpg · 9:16
+Architectural interior photograph, full-frame camera, 24mm lens, soft even light, vertical framing. A finished basement in an older California home converted into a junior suite: egress window well with daylight, light grey carpet, a compact kitchenette with a small fridge and two-burner cooktop, a reading chair, a door to a small bathroom, low but comfortable ceiling. Empty of people, tidy, lived-in. The room sits in the middle of the frame with ceiling above and floor below so text can sit at the top and bottom. No legible text, logos, or watermarks. True-to-life colors. 9:16 aspect.
+
+### ad-r-studs.jpg · 9:16
+Documentary photograph, full-frame camera, 35mm lens, daylight from a large window, vertical framing. A kitchen in a 1920s California Craftsman house stripped to the studs mid-remodel: old cabinets gone, exposed wiring and framing, a wall partly opened toward the dining room, a sawhorse and a tarp on the hardwood floor. A couple in their forties in everyday clothes stand in the opening looking at the space, one pointing where the new island will go. Their figures sit in the middle third of the frame with framing above and floor below for text. No legible text, logos, or watermarks. True-to-life colors. 9:16 aspect.
+
+### ad-r-plans.jpg · 9:16
+Documentary photograph, full-frame camera, 35mm lens, soft natural light, vertical framing. At a dining table in a California home, an architect in her thirties in a grey sweater walks a homeowner couple in their fifties through a printed remodel floor plan and an interior elevation, a laptop open beside the sheets showing a 3D model of a kitchen, coffee cups on the table, everyone leaning in and smiling slightly. Heads sit in the middle third of the frame with wall above and table below for text. No legible text on the drawings or screen, no logos or watermarks. True-to-life colors. 9:16 aspect.
