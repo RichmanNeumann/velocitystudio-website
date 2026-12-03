@@ -26,7 +26,7 @@ Formats per concept: 4:5 (feed), 9:16 (Reels and Stories), 1:1. Keep text inside
 - Proof: three sheet tiles slide in. "Every sheet the city asks for."
 - CTA: "Two minutes to see if your lot qualifies." velocitystud.io
 - Primary text: "Waiting months for drawings? We deliver full permit sets for ADUs and homes under 3,000 sq ft in one to two weeks, priced by size from $6,000, stamped by a California licensed architect. Two minutes to see if your lot qualifies."
-- Headline: "Permit plans in days, not months." Description: "ADUs from $6,000. Homes from $15,000."
+- Headline: "Permit plans in days, not months." Description: "ADUs from $6,000. Homes from $12,800. Fees follow local market rates."
 - Assets: existing only (hero tiles, solution-call.mp4, spectrum bar). Edit required.
 
 ## V2 · Still waiting on your drafter? (video, 10 s) — pain hook
@@ -52,9 +52,9 @@ Formats per concept: 4:5 (feed), 9:16 (Reels and Stories), 1:1. Keep text inside
 - Assets: two 60 s phone takes of Richman in window light, eye level; a 15 s screen recording of the real workflow. Must be real.
 
 ## I1 · Price-and-days ladder (image)
-- Visual: the spectrum bar as a static on the dark hero background, two end labels, three tiles beneath (small ADU rendering, a sheet, large house rendering). On image: "$6,000 and 5 days for a small ADU. $20,000 and 10 days for a large home."
-- Primary text: "Getting quotes that take a meeting to produce? Full permit sets for ADUs and homes under 3,000 sq ft, in one to two weeks. Flat prices by size, days by size, stamped by a California licensed architect."
-- Headline: "Fixed-fee permits, $6K to $20K."
+- Visual: the spectrum bar as a static on the dark hero background, two end labels, three tiles beneath (small ADU rendering, a sheet, large house rendering). On image: "From $6,000 and 5 days for a small ADU. From $17,000 and 10 days for a large home." (Fees follow local market rates since 2026-12-02; never state a single fixed fee.)
+- Primary text: "Getting quotes that take a meeting to produce? Full permit sets for ADUs and homes under 3,000 sq ft, in one to two weeks. Fixed fee by size and location, days by size, stamped by a California licensed architect."
+- Headline: "Fixed fee for your property, from $6K."
 - Two versions: ADU end, house end. Assets exist; design only.
 
 ## I2 · 60 days versus 5 (image, text-led)

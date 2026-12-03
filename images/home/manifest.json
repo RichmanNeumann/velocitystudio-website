@@ -285,5 +285,47 @@
     "prompt_sha1": "bee6ee020ae8",
     "generated_at": "2026-11-04T11:36:53",
     "bytes": 249752
+  },
+  "ad-g-garage.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "70fe681ed00f",
+    "generated_at": "2026-12-02T22:34:03",
+    "bytes": 284944
+  },
+  "ad-g-inside.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "cc42d5e62516",
+    "generated_at": "2026-12-02T22:34:59",
+    "bytes": 191031
+  },
+  "ad-h-family.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "ab9748f4cf54",
+    "generated_at": "2026-12-02T22:35:16",
+    "bytes": 286372
+  },
+  "ad-h-basement.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "d746a6cb912e",
+    "generated_at": "2026-12-02T22:35:30",
+    "bytes": 251286
+  },
+  "ad-r-studs.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "d3d724ef3868",
+    "generated_at": "2026-12-02T22:35:45",
+    "bytes": 322493
+  },
+  "ad-r-plans.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "7af90f02c2dd",
+    "generated_at": "2026-12-02T22:36:00",
+    "bytes": 217084
   }
 }
