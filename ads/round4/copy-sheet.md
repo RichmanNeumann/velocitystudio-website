@@ -8,34 +8,38 @@ Landing: `https://www.velocitystud.io/` with UTMs in the creative's URL paramete
 
 ## C2 · Whole house, corrected description (video, the ad C videos unchanged)
 
-- Primary text: Months to a permit is normal. It should not be. Velocity Studio draws, engineers and stamps your permit set in 5 to 10 business days: ADUs, remodels, new homes and duplexes across California. Fixed fee, quoted before you pay.
+- Primary text: Waiting months on drawings is common. It should not be. Velocity Studio draws, engineers and stamps your permit set within 5 to 10 business days of starting: ADUs, remodels and new homes up to 4,000 sq ft across California. Fixed fee, confirmed in writing before you pay.
 - Headline: Permit-ready in days, not months
 - Description: Stamped permit sets for ADUs, conversions, remodels and new homes across California. Fees follow local market rates.
 - Tag: `C2`
 
 ## G · Your garage is already built (video)
 
-- Primary text: Your garage already has walls, a roof and a foundation. We turn it into a permitted ADU: drawings, structural, MEP and Title 24, stamped by a California licensed architect and permit-ready in 5 business days. Room for a parent, a grown kid, or a tenant. Enter your address for a free rundown with the exact fee.
+- Primary text: Your garage already has walls, a roof and a foundation. We draw the plans to turn it into an ADU, with structural, MEP and Title 24, stamped by a California licensed architect and permit-ready 5 business days after we start. Room for family or guests. Enter your address for a free rundown with the exact fee.
 - Headline: Garage to ADU, permit-ready in 5 days
 - Description: Fees follow local market rates.
-- Scenes: "Your garage is already built." · "Make it a permitted ADU in 5 business days." · "Stamped by a California licensed architect." · end card "No new foundation. Usually nothing to wait on." with "Garage and interior conversions usually need no survey or soils report, so drawing can start soon after you sign. Fees follow local market rates. Your free rundown gives the exact fee for your address."
+- Scenes: "Your garage is already built." · "Permit-ready ADU plans in 5 business days." · "Stamped by a California licensed architect." · end card "No new foundation to pour." with "We tell you in our first email if your lot needs a survey or soils report. Business days count from the day we start. Fees follow local market rates. Your free rundown gives the exact fee for your address."
 - Tag: `G`
 
-## H · Room for your parents (video)
+## H · Room for family, interior ADU (video)
 
-- Primary text: Want your parents close, but not in the guest room? A junior ADU or basement suite uses space you already have, so there is no new foundation to build. We deliver the stamped permit set in 5 business days, with structural, MEP and Title 24 included. Enter your address for a free rundown with the exact fee.
-- Headline: Room for your parents, inside your walls
+- Primary text: Want family close, but not in the guest room? An ADU inside your existing walls uses space you already have. We deliver the stamped permit set 5 business days after we start, with structural, MEP and Title 24 included. Enter your address for a free rundown with the exact fee.
+- Headline: Room for family, inside your walls
 - Description: Fees follow local market rates.
-- Scenes: "Room for your parents." · "Inside the walls you already have." · "Permit-ready in 5 business days." · end card "A junior ADU or basement suite, permitted." with "Interior and basement conversions across California. Structural, MEP and Title 24 included. Fees follow local market rates. Your free rundown gives the exact fee for your address."
+- Scenes: "Room for family." · "Inside the walls you already have." · "Permit-ready in 5 business days." · end card "An interior ADU, permit-ready." with "Conversions inside your existing walls across California. Structural, MEP and Title 24 included. Business days count from the day we start. Fees follow local market rates. Your free rundown gives the exact fee for your address."
 - Tag: `H`
 
 ## R · Walls coming out? (video)
 
-- Primary text: Kitchen, bath, or a wall coming out? If your designer takes weeks per round, you are paying for their other projects. We draw, engineer and stamp your remodel plans in 7 business days. Enter your address for a free rundown with the exact fee.
+- Primary text: Kitchen, bath, or a wall coming out? Slow rounds of drawings hold up your build. We draw, engineer and stamp your remodel plans within 7 business days of starting. Enter your address for a free rundown with the exact fee.
 - Headline: Remodel plans in 7 business days
 - Description: Fees follow local market rates.
-- Scenes: "Walls coming out?" · "Stamped remodel plans in 7 business days." · "Structural, MEP and Title 24 included." · end card "Burned by a slow designer?" with "Kitchens, baths and moved walls across California, drawn, engineered and stamped by one team. Fees follow local market rates. Your free rundown gives the exact fee for your address."
+- Scenes: "Walls coming out?" · "Stamped remodel plans in 7 business days." · "Structural, MEP and Title 24 included." · end card "Tired of waiting on remodel drawings?" with "Kitchens, baths and moved walls across California, drawn, engineered and stamped by one team. Business days count from the day we start. Fees follow local market rates. Your free rundown gives the exact fee for your address."
 - Tag: `R`
+
+## Review
+
+Fresh-context reviewer (Sonnet) on 2026-12-02 failed the first draft: "permitted" overstated (city review is separate), day counts must say they start after we start, "usually need no survey or soils report" and "start soon after you sign" were unsupported, "basement suite" and "junior ADU" are not on the website, "tenant" invited a housing-category question, and the R primary text assumed the viewer had a designer. All fixed above. The C2 videos are the ad C videos unchanged; their end card still reads "Months to a permit is normal. It should not be."
 
 ## In Ads Manager
 

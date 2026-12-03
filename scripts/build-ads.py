@@ -333,12 +333,12 @@ def big_caption(w, h, lines, pos='top', accent_last=True):
         size -= 2; f = font(size)
     lh = int(size * 1.08)
     block = lh * len(lines)
-    band_h = block + int(h * 0.16)
+    band_h = block + int(h * 0.16) + (0 if pos == 'top' else (h - y1) + int(h * 0.06))
     band = Image.new('RGBA', (w, band_h), (0, 0, 0, 0))
     bd = ImageDraw.Draw(band)
     for i in range(band_h):
         t = (band_h - i) / band_h if pos == 'top' else i / band_h
-        bd.line([(0, i), (w, i)], fill=(12, 12, 12, int(190 * min(1, t * 1.6))))
+        bd.line([(0, i), (w, i)], fill=(12, 12, 12, int((190 if pos == 'top' else 235) * min(1, t * (1.6 if pos == 'top' else 4.5)))))
     by = 0 if pos == 'top' else h - band_h
     img.alpha_composite(band, (0, by))
     y = y0 + int(h * 0.02) if pos == 'top' else y1 - block - int(h * 0.02)
@@ -423,7 +423,7 @@ def build_E(ratio):
 # Same cadence as C. No dollar figure on screen: fees follow local market rates,
 # and the ads run where the range sits at its upper end.
 OUT4 = ROOT / 'ads' / 'round4'
-R4_FEES = 'Fees follow local market rates. Your free rundown gives the exact fee for your address.'
+R4_FEES = 'Business days count from the day we start. Fees follow local market rates. Your free rundown gives the exact fee for your address.'
 
 
 def round4(ratio, tag, scenes, headline, sub):
@@ -443,29 +443,29 @@ def build_G(ratio):
     """Ad G: the garage is already built. Garage-to-ADU conversion."""
     round4(ratio, 'G-garage', [
         (HOME / 'ad-g-garage.jpg', ['Your garage is', 'already built.'], 4.0, 'top'),
-        (HOME / 'ad-g-inside.jpg', ['Make it a permitted ADU', 'in 5 business days.'], 5.0, 'top'),
+        (HOME / 'ad-g-inside.jpg', ['Permit-ready ADU plans', 'in 5 business days.'], 5.0, 'top'),
         (HOME / 'ad-c-stamp.jpg', ['Stamped by a California', 'licensed architect.'], 4.0, 'top'),
-    ], 'No new foundation. Usually nothing to wait on.',
-        'Garage and interior conversions usually need no survey or soils report, so drawing can start soon after you sign. ' + R4_FEES)
+    ], 'No new foundation to pour.',
+        'We tell you in our first email if your lot needs a survey or soils report. ' + R4_FEES)
 
 
 def build_H(ratio):
-    """Ad H: room for your parents, inside the walls you already have. JADU / basement."""
+    """Ad H: room for family, inside the walls you already have. Interior ADU conversion."""
     round4(ratio, 'H-family', [
-        (HOME / 'ad-h-family.jpg', ['Room for', 'your parents.'], 4.0, 'top'),
+        (HOME / 'ad-h-family.jpg', ['Room for', 'family.'], 4.0, 'top'),
         (HOME / 'ad-h-basement.jpg', ['Inside the walls', 'you already have.'], 5.0, 'top'),
         (HOME / 'ad-c-stamp.jpg', ['Permit-ready in', '5 business days.'], 4.0, 'top'),
-    ], 'A junior ADU or basement suite, permitted.',
-        'Interior and basement conversions across California. Structural, MEP and Title 24 included. ' + R4_FEES)
+    ], 'An interior ADU, permit-ready.',
+        'Conversions inside your existing walls across California. Structural, MEP and Title 24 included. ' + R4_FEES)
 
 
 def build_R(ratio):
     """Ad R: walls coming out? Remodel permit set in 7 business days."""
     round4(ratio, 'R-remodel', [
         (HOME / 'ad-r-studs.jpg', ['Walls', 'coming out?'], 4.0, 'top'),
-        (HOME / 'ad-r-plans.jpg', ['Stamped remodel plans', 'in 7 business days.'], 5.0, 'top'),
+        (HOME / 'ad-r-plans.jpg', ['Stamped remodel plans', 'in 7 business days.'], 5.0, 'bottom'),
         (HOME / 'ad-c-stamp.jpg', ['Structural, MEP and', 'Title 24 included.'], 4.0, 'top'),
-    ], 'Burned by a slow designer?',
+    ], 'Tired of waiting on remodel drawings?',
         'Kitchens, baths and moved walls across California, drawn, engineered and stamped by one team. ' + R4_FEES)
 
 
