@@ -130,13 +130,29 @@ const OLD_TIMING = { within_2_weeks: 'asap', within_month: 'asap', '1_3_months':
 const OLD_REASON = { contractor_waiting: 'ready_contractor', moving_in: 'ready', loan_sale_deadline: 'ready', fire_rebuild: 'ready', no_deadline: 'deciding' };
 
 function outsideCalifornia(b) { return !!b.state && String(b.state).trim().toUpperCase() !== 'CA'; }
-// Dollar value of a lead for Meta (mirror of FT_VALUE in index.html): our fee
-// for that kind of set, times 1.5 for builders and developers who come back.
+// Dollar value of a lead for Meta (mirror of FT_VALUE / ftUnblocked in
+// index.html): our fee for that kind of set, times 1.5 for builders and
+// developers who come back, and times 1.5 again for an unblocked project (D12,
+// 2026-12-03): the owner has a survey or plans, it restarts a stalled permit,
+// or it converts space that already exists, and it is at least a full ADU.
+// Written to the Person's lead_value_score, which api/pd-meta-webhook.js sends
+// with the server-side Lead event.
 const FT_VALUE = { detached_adu: 7500, attached_adu: 8500, garage_conversion: 8000, renovation_addition: 12000, new_home_duplex: 17500, other: 6000 };
+const UNBLOCKED_MULT = 1.5;
 const FT_PERSONA_LABEL = { owner: 'The owner', builder: 'Contractor or builder', developer: 'Developer or investor' };
+function ftDocs(b) { return Array.isArray(b.docs) ? b.docs : (b.docs ? String(b.docs).split(',') : []); }
+function ftUnblocked(b) {
+  const t = b.project_type, docs = ftDocs(b);
+  if (!t || t === 'other') return false;
+  if (t === 'renovation_addition' && b.detail === 'inside_only') return false; // smaller than a full ADU
+  return docs.includes('survey') || docs.includes('plans') || b.restart === 'stalled'
+    || t === 'garage_conversion' || (t === 'attached_adu' && b.detail === 'interior_all');
+}
 function fastTrackValue(b) {
-  const v = FT_VALUE[b.project_type] || 6000;
-  return (b.persona === 'builder' || b.persona === 'developer') ? Math.round(v * 1.5) : v;
+  let v = FT_VALUE[b.project_type] || 6000;
+  if (b.persona === 'builder' || b.persona === 'developer') v *= 1.5;
+  if (ftUnblocked(b)) v *= UNBLOCKED_MULT;
+  return Math.round(v);
 }
 function ftStart(b) { return b.start || OLD_TIMING[b.timing] || ''; }
 function ftBlocker(b) { return b.blocker || OLD_REASON[b.reason] || ''; }
@@ -200,6 +216,8 @@ const FT_DETAIL_LABEL = { flat: 'Backyard flat', gentle: 'Backyard gently sloped
 const FT_START_LABEL   = { asap: 'Right away', '1_3_months': 'In 1 to 3 months', '3_6_months': 'In 3 to 6 months', later_or_unsure: 'Later, or not sure' };
 const FT_BLOCKER_LABEL = { ready: 'Nothing, ready', ready_contractor: 'Nothing, contractor ready', financing: 'Financing', closing: 'Closing on the property', deciding: 'Deciding if it is worth it', other: 'Something else' };
 const FT_HELP_LABEL    = { cost: 'Cost ballpark', plan: 'Step-by-step plan', economics: 'Rent vs sell math', hire: 'Ready to start a permit set' };
+const FT_DOCS_LABEL    = { survey: 'Survey', soils: 'Soils or geotechnical report', arborist: 'Arborist report', plans: 'Existing plans or a permit set', comments: 'City plan check comments', none: 'None yet, or not sure' };
+const FT_RESTART_LABEL = { new: 'No, new project', stalled: 'YES - stalled permit, needs a new designer', unsure: 'Not sure' };
 const FT_TIMING_LABEL = { within_2_weeks: 'Within 2 weeks', within_month: 'Within a month', '1_3_months': '1 to 3 months', not_sure: 'Not sure' };
 const FT_REASON_LABEL = { contractor_waiting: 'Contractor is waiting', moving_in: 'Someone is moving in', loan_sale_deadline: 'Loan or sale deadline', fire_rebuild: 'Fire rebuild', no_deadline: 'No deadline yet' };
 const FT_CONTR_LABEL  = { chosen: 'Chosen', getting_bids: 'Getting bids', not_yet: 'Not yet' };
@@ -335,6 +353,9 @@ module.exports = async (req, res) => {
             ['Stories', b.stories === 'two' ? 'Two' : b.stories === 'one' ? 'One' : '-'],
             ['Size', b.size_text || '-'],
             ['Scope described', b.scope_text || '-'],
+            ['Been to the city already', FT_RESTART_LABEL[b.restart] || b.restart || '-'],
+            ['Already has', ftDocs(b).map((x) => FT_DOCS_LABEL[x] || x).join(', ') || '-'],
+            ['Likely unblocked', ftUnblocked(b) ? 'Yes (higher Meta value)' : 'No'],
             ['Wants help with', help.map((h) => FT_HELP_LABEL[h] || h).join(', ') || '-'],
             ['Start building', FT_START_LABEL[b.start] || b.start || '-'],
             ['Has to happen first', FT_BLOCKER_LABEL[b.blocker] || b.blocker || '-'],
@@ -385,6 +406,7 @@ module.exports = async (req, res) => {
             street: b.street || '', apn: b.apn || '', sewer: b.sewer || '', city: b.city || '', state: b.state || '', address: b.address || '',
             owns: b.owns || '', project_type: b.project_type || '', detail: b.detail || '', stories: b.stories || '', size_text: b.size_text || '', scope_text: b.scope_text || '',
             start: b.start || '', blocker: b.blocker || '', help, notes: b.notes || '',
+            restart: b.restart || '', docs: ftDocs(b), unblocked: ftUnblocked(b),
             // Oct 20 form fields, if a cached old page sent them
             timing: b.timing || '', reason: b.reason || '', contractor: b.contractor || '', review: b.review || '',
             topo_survey: b.topo_survey || '', soils_report: b.soils_report || '', other_quotes: b.other_quotes || '',
@@ -409,3 +431,5 @@ module.exports = async (req, res) => {
 module.exports.validateContact = validateContact;
 module.exports.domainAcceptsMail = domainAcceptsMail;
 module.exports.phoneOk = phoneOk;
+module.exports.fastTrackValue = fastTrackValue;
+module.exports.ftUnblocked = ftUnblocked;
