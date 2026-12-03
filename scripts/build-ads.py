@@ -469,15 +469,52 @@ def build_R(ratio):
         'Kitchens, baths and moved walls across California, drawn, engineered and stamped by one team. ' + R4_FEES)
 
 
+# ─── round five (Dec 3): stalled permits, owners who already hold their documents ──
+# Same cadence as C and round four. Unblocked projects: the owner already has the
+# survey, soils report or earlier plans, so drawings can start once we start.
+OUT5 = ROOT / 'ads' / 'round5'
+R5_FEES = 'Business days count from the day we start. Fees follow local market rates. Your free rundown gives the fee for your address.'
+
+
+def round5(ratio, tag, scenes, headline, sub):
+    w, h = RATIOS[ratio]; segs = []
+    p = TMP / f'{tag}-{ratio}'; p.mkdir(exist_ok=True)
+    for i, (photo, lines, dur, pos) in enumerate(scenes, 1):
+        segs.append(scene(p, f's{i}', photo, lines, dur, w, h, pos=pos))
+    save(card_text(w, h, headline, sub=sub, cta='See if you qualify', url=R4_URL, bg=FOREST), p / 'end.png')
+    seg_from_png(p / 'end.png', 3.5, p / 'send.mp4', w, h); segs.append(p / 'send.mp4')
+    concat(segs, OUT5 / f'{tag}-{ratio}.mp4')
+
+
+def build_S(ratio):
+    """Ad S: permit stalled? We redraw the set and answer the comments so it is ready to resubmit. No speed claim (none approved for this service)."""
+    round5(ratio, 'S-stalled', [
+        (HOME / 'ad-s-stalled.jpg', ['Permit', 'stalled?'], 4.0, 'top'),
+        (HOME / 'ad-s-redraw.jpg', ['We redraw it and', 'answer the comments.'], 5.0, 'top'),
+        (HOME / 'ad-c-stamp.jpg', ['Redrawn and ready', 'to resubmit.'], 4.0, 'top'),
+    ], 'Existing surveys and reports can help.',
+        "Send your plans, the city's comments and the survey and reports you already have. In our first email we tell you which documents your project needs. ADUs, large additions and new homes across California. Fees follow local market rates. Your free rundown gives the fee for your address.")
+
+
+def build_S2(ratio):
+    """Ad S2: a survey on hand can mean an earlier start. Bring what you have."""
+    round5(ratio, 'S2-docs', [
+        (HOME / 'ad-s2-docs.jpg', ['A survey', 'on hand?'], 4.0, 'top'),
+        (HOME / 'ad-s-redraw.jpg', ['Then work can', 'start sooner.'], 5.0, 'top'),
+        (HOME / 'ad-c-stamp.jpg', ['Ready to submit 5 to 10 business', 'days after we start.'], 4.0, 'top'),
+    ], 'Bring what you already have.',
+        'Survey, soils report, arborist report or plans from an earlier designer. In our first email we check what your project needs and ask local firms for quotes on anything missing. ADUs, large additions and new homes across California. ' + R5_FEES)
+
+
 BUILDERS = {'V1': build_V1, 'V2': build_V2, 'I1': build_I1, 'I2': build_I2, 'C': build_C, 'D': build_D, 'E': build_E,
-            'G': build_G, 'H': build_H, 'R': build_R}
+            'G': build_G, 'H': build_H, 'R': build_R, 'S': build_S, 'S2': build_S2}
 
 if __name__ == '__main__':
-    OUT.mkdir(parents=True, exist_ok=True); OUT3.mkdir(parents=True, exist_ok=True); OUT4.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True); OUT3.mkdir(parents=True, exist_ok=True); OUT4.mkdir(parents=True, exist_ok=True); OUT5.mkdir(parents=True, exist_ok=True)
     wanted = sys.argv[1:] or list(BUILDERS)
     for k in wanted:
         for ratio in RATIOS:
             BUILDERS[k](ratio)
             print('built', k, ratio, flush=True)
-    for f in sorted(list(OUT.iterdir()) + list(OUT3.iterdir()) + list(OUT4.iterdir())):
+    for f in sorted(list(OUT.iterdir()) + list(OUT3.iterdir()) + list(OUT4.iterdir()) + list(OUT5.iterdir())):
         print(f'  {f.name:22s} {f.stat().st_size // 1024:6d} KB')
