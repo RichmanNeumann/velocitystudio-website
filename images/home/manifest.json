@@ -327,5 +327,26 @@
     "prompt_sha1": "7af90f02c2dd",
     "generated_at": "2026-12-02T22:36:00",
     "bytes": 217084
+  },
+  "ad-s2-docs.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "5a00a20bf425",
+    "generated_at": "2026-12-03T08:51:47",
+    "bytes": 236322
+  },
+  "ad-s-stalled.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "8fcb7d2df668",
+    "generated_at": "2026-12-03T08:52:10",
+    "bytes": 235835
+  },
+  "ad-s-redraw.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "c19393f51215",
+    "generated_at": "2026-12-03T08:52:29",
+    "bytes": 196492
   }
 }

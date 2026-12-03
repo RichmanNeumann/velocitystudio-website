@@ -256,3 +256,16 @@ Documentary photograph, full-frame camera, 35mm lens, daylight from a large wind
 
 ### ad-r-plans.jpg · 9:16
 Documentary photograph, full-frame camera, 35mm lens, soft natural light, vertical framing. At a dining table in a California home, an architect in her thirties in a grey sweater walks a homeowner couple in their fifties through a printed remodel floor plan and an interior elevation, a laptop open beside the sheets showing a 3D model of a kitchen, coffee cups on the table, everyone leaning in and smiling slightly. Heads sit in the middle third of the frame with wall above and table below for text. No legible text on the drawings or screen, no logos or watermarks. True-to-life colors. 9:16 aspect.
+
+## Round five (2026-12-03): stalled permits and owners who already hold their survey and reports
+
+Same cadence as ad C. Owners in high-home-value California zips whose project stalled, or who already paid for a survey, soils report or earlier plans. People are illustrative, never presented as clients. No legible text on any document or screen.
+
+### ad-s-stalled.jpg · 9:16
+Documentary photograph, full-frame camera, 35mm lens, soft overcast daylight from a large window, vertical framing. In the kitchen of an established California home with white oak cabinets, a homeowner couple in their fifties sit at the island with a thick rolled set of architectural drawings, a stack of paper with sticky tabs, and a laptop, the woman resting her chin on her hand, the man reading a printed letter, patient but tired, as if a project has been waiting for months. Their figures sit in the middle third of the frame with the window and pendant lights above and the island below for text. No legible text on any paper or screen, no logos or watermarks. True-to-life colors. 9:16 aspect.
+
+### ad-s-redraw.jpg · 9:16
+Documentary photograph, full-frame camera, 35mm lens, soft daylight, vertical framing. In a calm, modern design studio, an architect in his thirties in a dark sweater works at a desk with two large monitors: one shows a clean 3D building model of a small two-story house, the other a floor plan drawing in fine black lines; a printed plan set with handwritten red markups lies on the desk beside his keyboard. Focused, mid-task. His figure and the screens sit in the middle third of the frame with wall above and desk below for text. No legible text on screens or paper, no logos or watermarks. True-to-life colors. 9:16 aspect.
+
+### ad-s2-docs.jpg · 9:16
+Documentary photograph, full-frame camera, 50mm lens, warm late-afternoon window light, vertical framing. On a wooden dining table in a California home, a homeowner in her forties lays out the documents she already has for her backyard project: a large unrolled site survey drawing held flat by a coffee mug, a bound engineering report with a plain cover, and a manila folder of earlier plans, a pen beside them. Seen from a slight angle, her hands and forearms in frame, face partly visible and smiling slightly. The documents sit in the middle third of the frame with soft background above and table edge below for text. No legible text on any document, no logos or watermarks. True-to-life colors. 9:16 aspect.
