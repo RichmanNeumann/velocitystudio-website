@@ -24,6 +24,16 @@ No speed claim: no turnaround for stalled-permit redraws is approved (coordinato
 - Scenes: "A survey on hand?" · "Then work can start sooner." · "Ready to submit 5 to 10 business days after we start." · end card "Bring what you already have." with "Survey, soils report, arborist report or plans from an earlier designer. In our first email we check what your project needs and ask local firms for quotes on anything missing. ADUs, large additions and new homes across California. Business days count from the day we start. Fees follow local market rates. Your free rundown gives the fee for your address."
 - Tag: `S2`
 
+## S3 · Stalled permit, 3 to 5 day pickup (video, the S videos unchanged)
+
+Richman approved on 2026-12-03: stalled permits vary, but we can usually pick up the open round of plan check comments in 3 to 5 days, then drive the permit to the finish line. S3 replaces S (paused once S3 is live).
+
+- Primary text: Permit stuck in plan check? Stalled permits vary in how complete they are, but we can usually pick up the open round of plan check comments in 3 to 5 days, and then drive the permit to the finish line from there. Send us your plans, the city's comments and the survey and reports you already have. ADUs, large additions and new homes across California. Every set is stamped by a California licensed architect. Enter your address for a free rundown with the fee.
+- Headline: Stalled permit? We usually pick up comments in 3 to 5 days.
+- Description: Stalled permits vary. Fees follow local market rates.
+- Tag: `S3` · ad 120249667357520532 · creative 1474612507375396 · AI label on.
+- Review: fresh-context Sonnet (`claude -p`) failed the first draft for "answer the open round" (stronger than the approved "pick up") and "see the permit through to the end" (vaguer than "drive the permit to the finish line"). Fixed; the same fixes went into website PR #27.
+
 ## Review
 
 Fresh-context reviewer (Sonnet, `claude -p`, no tools) on 2026-12-03 failed the first draft: S carried speed language ("let's get it moving", a day-count line, "the timing"), "stamped and ready to resubmit" read as a guarantee, "we build on them where they still apply" was unsupported, S2 said surveys "take weeks" and "often" hold up drawings (unsupported), the S2 day count lacked the "once the documents are in hand" condition, "additions" could invite small jobs (now "large additions"), and "Already have your survey?" read as a personal-attribute question. All fixed above. Second pass (2026-12-03): the no-speed rule for S, policy and minimum-size checks passed; it asked for the S2 day count to carry "by project size" and the start-date line in the primary text, "the fee for your address" instead of "the exact fee", and "the full set" in the drawing-twice line. Applied. Launched after the second pass.
