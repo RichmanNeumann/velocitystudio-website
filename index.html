@@ -1540,6 +1540,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           var pro = d.persona === 'builder' || d.persona === 'developer';
           document.getElementById('qualSentTitle').textContent = 'Thanks' + (first ? ', ' + first : '') + (pro ? '. Let\'s talk this week.' : '. Richman is on it.');
           document.getElementById('qualSentEmail').textContent = d.email;
+          // Booking from the thank-you card: Calendly opens with the lead's name and
+          // email filled in (one less form), and the ad's UTMs ride along, so the
+          // secretary's Calendly gate joins the booking to this lead's deal.
+          var cal = new URLSearchParams({ name: d.name || '', email: d.email || '' });
+          ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (attr[k]) cal.set(k, attr[k]); });
+          document.querySelectorAll('#qualSentCard a[href*="calendly.com"]').forEach(function (a) { a.href = a.href.split('?')[0] + '?' + cal.toString(); });
           if (pro) {
             document.getElementById('qualSentBody').innerHTML = 'We are researching the parcel now and Richman will email <b>' + d.email.replace(/[<>&]/g, '') + '</b> with price and path to permit. For builders and developers he would rather hear the project first: unit count, lots, and your schedule. Grab 15 minutes.';
             document.getElementById('qualSentPro').classList.remove('qual-hidden');
