@@ -91,6 +91,11 @@ FOOTER_AND_TAIL = html[html.index("<!-- ═════════════�
 # The homepage "Getting your inputs ready" list still carries a placeholder
 # for a how-to video link; leave that one line off the segment pages.
 HOW_SECTION = re.sub(r'\s*<li>[^<]*(?:<(?!/li>)[^<]*)*class="ph".*?</li>', "", HOW_SECTION)
+HOW_STEP4 = "<p>From 5 business days after we start. Larger projects take longer."
+if HOW_SECTION.count(HOW_STEP4) != 1:
+    fail("delivery step not found in How it works")
+# The fire-rebuild page shows homes only, which start at 8 business days.
+HOW_SECTION_HOMES = HOW_SECTION.replace(HOW_STEP4, "<p>From 8 business days after we start. Larger homes take longer.")
 ADDONS = block("details", r'<details class="more">\s*<summary>Add-ons and pre-permit approvals</summary>')
 CALL_FIGURE = block("figure", r'<figure class="split-img wide kb" id="callScene">')
 PAIN_FIGURE = block("figure", r'<figure class="split-img kb">\s*<video class="clip" src="images/home/pain-desk.mp4"')
@@ -106,6 +111,7 @@ must_contain(STALLED_CLAIM, "stalled-permit pickup claim")
 must_contain(PAY_TERMS, "payment terms")
 must_contain("Fees follow local market rates.", "local market rates")
 must_contain("Business days, counted from the day we start.", "business days")
+must_contain("From 5 business days after we start. Larger projects take longer.", "delivery timeline, from N business days")
 must_contain("from a 1,800 sq ft fire rebuild in the Palisades to a six-story mixed-use building in Los Altos", "where we have drawn")
 must_contain("your architect answers within 3 business days until the permit issues", "plan check response time")
 
@@ -362,9 +368,9 @@ PAGES = []
 # 3a. ADUs and conversions
 PAGES.append(dict(
     slug="adu",
-    title="ADU permit sets in 5 to 7 business days. Velocity Studio, California.",
+    title="ADU permit sets from 5 business days. Velocity Studio, California.",
     description=("Stamped, permit-ready plans for detached ADUs, attached ADUs, and garage conversions anywhere in "
-                 "California. ADUs in 5 to 7 business days from $6K. Fees follow local market rates."),
+                 "California. ADUs from 5 business days and $6K. Fees follow local market rates."),
     nav=[("problem", "Sound familiar"), ("solution", "How we do it"), ("pricing", "Price and speed"),
          ("how", "How it works"), ("answers", "Answers")],
     hero=dict(
@@ -375,9 +381,9 @@ PAGES.append(dict(
         sub="Stamped by a California licensed architect. Structural, MEP, and Title 24 included.",
         cta="Get your ADU price and permit path",
     ),
-    stops=[("1,200 sq ft ADU", "7 business days · $8K to $12K"),
-           ("800 sq ft ADU", "6 business days · $6K to $10K"),
-           ("Garage conversion", "5 business days · $6K to $9K")],
+    stops=[("1,200 sq ft ADU", "From 7 business days · $8K to $12K"),
+           ("800 sq ft ADU", "From 6 business days · $6K to $10K"),
+           ("Garage conversion", "From 5 business days · $6K to $9K")],
     problem=dict(
         eyebrow="Sound familiar?",
         h2="You want the space soon. The drawings should not take months.",
@@ -399,7 +405,7 @@ PAGES.append(dict(
     ),
     solution=dict(
         eyebrow="How we do it",
-        h2="One team draws, engineers, and stamps your ADU in 5 to 7 business days.",
+        h2="One team draws, engineers, and stamps your ADU, ready to submit from 5 business days.",
         lead=("Walls, roofs, kitchens, baths, details, and structure are already in "
               "our library, so we fit them to your lot and your layout instead of starting from a blank sheet."),
         bullets=[
@@ -417,16 +423,16 @@ PAGES.append(dict(
     ),
     value=dict(
         eyebrow="Price and speed",
-        h2="ADU permit sets from $6K, in 5 to 7 business days.",
+        h2="ADU permit sets from $6K, ready to submit from 5 business days.",
         intro=("Priced by size and location. Fees follow local market rates, so your free rundown gives the fee "
                "for your property. Business days, counted from the day we start. " + PAY_TERMS),
         body='    <div class="groups">\n      %s\n      %s\n    </div>' % (
             group("ADU"),
-            '<div class="group">\n        <header><h3>Conversion</h3><span class="grange">inside existing walls · 5 business days</span></header>\n        '
+            '<div class="group">\n        <header><h3>Conversion</h3><span class="grange">inside existing walls · from 5 business days</span></header>\n        '
             + grow("Garage or interior ADU conversion")
             + '\n        <div class="gfoot">Scope is confirmed in writing, before you pay.</div>\n      </div>'),
         cards=[
-            ("Your set in 5 to 7 business days.", "Your permit-ready set is done 5 to 7 business days from the day we start, by size."),
+            ("Your set from 5 business days.", "Your permit-ready set can be done from 5 business days after we start. Larger ADUs take longer."),
             ("One contract covers it.", "Architecture, structural, MEP, and Title 24 come in one fee range, so you are not paying "
              "three firms."),
             ("The scope is set before you pay.", "Scope is confirmed in writing before you pay, and design changes after sign-off are "
@@ -440,7 +446,7 @@ PAGES.append(dict(
         faq("Is the price the whole price?"),
         faq("Do I need a survey before I contact you?"),
         new_faq("Can I convert my garage into an ADU?",
-                "Yes. A garage or interior ADU conversion inside the existing walls is $6K to $9K and 5 business "
+                "Yes. A garage or interior ADU conversion inside the existing walls is $6K to $9K and from 5 business "
                 "days, priced by location. Our first email tells you which documents your city needs, if any."),
         faq("Why not my city's free pre-approved ADU plans?"),
         faq("Can I change things?"),
@@ -461,7 +467,7 @@ PAGES.append(dict(
     slug="fire-rebuild",
     title="Fire rebuild permit sets for the Palisades, Altadena, and Malibu. Velocity Studio.",
     description=("Stamped, permit-ready drawings to rebuild a home lost in the Palisades or Eaton fire. We check "
-                 "the like-for-like path for your parcel. Homes in 8 to 10 business days by size. Fees follow "
+                 "the like-for-like path for your parcel. Homes from 8 business days, by size. Fees follow "
                  "local market rates."),
     nav=[("problem", "Where you are"), ("solution", "How we help"), ("pricing", "Price and speed"),
          ("how", "How it works"), ("answers", "Answers")],
@@ -472,9 +478,9 @@ PAGES.append(dict(
         sub="Stamped by a California licensed architect. Structural, MEP, and Title 24 included.",
         cta="Get your rebuild price and permit path",
     ),
-    stops=[("4,000 sq ft home", "10 business days · $17K to $27K"),
-           ("2,500 sq ft home", "9 business days · $15K to $24K"),
-           ("1,800 sq ft home", "8 business days · $13K to $20K")],
+    stops=[("4,000 sq ft home", "From 10 business days · $17K to $27K"),
+           ("2,500 sq ft home", "From 9 business days · $15K to $24K"),
+           ("1,800 sq ft home", "From 8 business days · $13K to $20K")],
     problem=dict(
         eyebrow="Where most owners are",
         h2="You lost your home. Now every step of the rebuild feels slow.",
@@ -530,21 +536,21 @@ PAGES.append(dict(
     ),
     value=dict(
         eyebrow="Price and speed",
-        h2="Rebuild permit sets in 8 to 10 business days, priced by size.",
+        h2="Rebuild permit sets from 8 business days, priced by size.",
         intro=("Homes from 1,500 to 4,000 sq ft are priced by size and location, below. Fees follow local market "
                "rates, so your free rundown gives the fee for your property. Smaller and larger homes are priced "
                "in the rundown too. Business days, counted from the day we start. " + PAY_TERMS),
         body='    <div class="groups">\n      %s\n    </div>' % group("New home or duplex").replace(
             '<div class="group">', '<div class="group group-wide">', 1),
         cards=[
-            ("Your set in 8 to 10 business days.", "Your permit-ready set is done 8 to 10 business days from the day we start, by size."),
+            ("Your set from 8 business days.", "Your permit-ready set can be done from 8 business days after we start. Larger homes take longer."),
             ("One contract covers it.", "Architecture, structural, MEP, Title 24, and the site plan come in one fee range."),
             ("We check the path first.", "We check the like-for-like path before you pay, so you do not draw a house that "
              "needs a hearing you did not plan for."),
         ],
         after="    " + ADDONS,
     ),
-    middle=[SET_SECTION, HOW_SECTION],
+    middle=[SET_SECTION, HOW_SECTION_HOMES],
     faq_h2="What owners ask about rebuilding.",
     faq=[
         new_faq("Can I add space and still rebuild like-for-like?",
@@ -556,7 +562,7 @@ PAGES.append(dict(
                 "can share the drawings and our schedule with whoever you work with."),
         faq("Do I need a survey before I contact you?"),
         new_faq("Does the timeline include the city's review?",
-                "No. You get a submittable set in 8 to 10 business days, by size, counted from the day we start. "
+                "No. You get a submittable set from 8 business days after we start, and larger homes take longer. "
                 "Then the city or county reviews it. We answer their comments within 3 business days until the "
                 "permit issues."),
         faq("What if my project turns out not to be simple?"),
@@ -728,9 +734,9 @@ PAGES.append(dict(
 # 3d. New homes and whole-house builds
 PAGES.append(dict(
     slug="new-home",
-    title="New home permit sets in 8 to 10 business days. Velocity Studio, California.",
+    title="New home permit sets from 8 business days. Velocity Studio, California.",
     description=("Stamped, permit-ready drawings for new homes, teardown rebuilds, large additions, and duplexes "
-                 "to fourplexes anywhere in California. Homes in 8 to 10 business days from $13K, fourplexes in 15. "
+                 "to fourplexes anywhere in California. Homes from 8 business days and $13K, fourplexes from 15. "
                  "Fees follow local market rates."),
     nav=[("problem", "Sound familiar"), ("solution", "How we do it"), ("pricing", "Price and speed"),
          ("how", "How it works"), ("answers", "Answers")],
@@ -742,9 +748,9 @@ PAGES.append(dict(
         sub="Stamped by a California licensed architect. Structural, MEP, and Title 24 included.",
         cta="Get your price and permit path",
     ),
-    stops=[("8,000 sq ft fourplex", "15 business days · $26K to $41K"),
-           ("4,000 sq ft house", "10 business days · $17K to $27K"),
-           ("2,000 sq ft house", "8 business days · $13K to $20K")],
+    stops=[("8,000 sq ft fourplex", "From 15 business days · $26K to $41K"),
+           ("4,000 sq ft house", "From 10 business days · $17K to $27K"),
+           ("2,000 sq ft house", "From 8 business days · $13K to $20K")],
     problem=dict(
         eyebrow="Sound familiar?",
         h2="Drawings for a house should not take months.",
@@ -767,7 +773,7 @@ PAGES.append(dict(
     ),
     solution=dict(
         eyebrow="How we do it",
-        h2="A custom home from a kit of parts, in 8 to 10 business days.",
+        h2="A custom home from a kit of parts, ready to submit from 8 business days.",
         lead=("The layout has to change with your program and your site. Everything else is already in our "
               "library, so nothing on your project is drawn from scratch twice."),
         bullets=[
@@ -779,7 +785,7 @@ PAGES.append(dict(
              "structural, and MEP at once."),
             ("One contract for all of it.", "Architecture, structural, MEP, and Title 24, with one production "
              "architect on your project from start to delivery."),
-            ("Repeat sets for builders.", "The same plan on a new lot in 5 to 7 business days, priced per set."),
+            ("Repeat sets for builders.", "The same plan on a new lot from 5 business days, priced per set."),
         ],
         proof=('    <p class="lead" style="margin-top:28px;color:var(--muted)">Drawing for permit in California '
                'since 2025, from a 1,800 sq ft fire rebuild in the Palisades to a six-story mixed-use building in '
@@ -787,20 +793,20 @@ PAGES.append(dict(
     ),
     value=dict(
         eyebrow="Price and speed",
-        h2="New home permit sets from $13K, in 8 to 10 business days.",
+        h2="New home permit sets from $13K, ready to submit from 8 business days.",
         intro=("Homes to 4,000 sq ft and large additions are priced by size and location, below. Fees follow "
                "local market rates, so your free rundown gives the fee for your property. Duplexes to fourplexes "
                "are quoted in writing. Business days, counted from the day we start. " + PAY_TERMS),
         body='    <div class="groups">\n      %s\n      %s\n      %s\n    </div>' % (
             group("New home or duplex"),
-            '<div class="group">\n        <header><h3>Addition</h3><span class="grange">existing house · 9 business days</span></header>\n        '
+            '<div class="group">\n        <header><h3>Addition</h3><span class="grange">existing house · from 9 business days</span></header>\n        '
             + grow("Large addition")
             + '\n        <div class="gfoot">Scope is confirmed in writing, before you pay.</div>\n      </div>',
             group("Duplex to fourplex, and more than one building")),
         cards=[
-            ("Your set in 8 to 10 business days.", "Your permit-ready set is done 8 to 10 business days from the day we start, by size."),
+            ("Your set from 8 business days.", "Your permit-ready set can be done from 8 business days after we start. Larger homes take longer."),
             ("One contract covers it.", "Architecture, structural, MEP, and Title 24 come in one fee range, not from three firms."),
-            ("Less waiting on drawings.", "For builders and developers, the drawing part of the wait is 8 to 10 "
+            ("Less waiting on drawings.", "For builders and developers, the drawing part of the wait starts at 8 "
              "business days. The city's review is separate, so what you save depends on where your time goes today."),
         ],
         after="    " + ADDONS,
