@@ -191,7 +191,7 @@ def card_text(w, h, headline, sub=None, bg=DARK, eyebrow=None, accent=GOLD_LT, c
     return img
 
 
-def card_spectrum(w, h, title, left=('500 sq ft ADU', '5 business days · from $6,000'), right=('4,000 sq ft house', '10 business days · from $17,000'), sub=None, tiles=None, cta=None, url=None, bg=DARK):
+def card_spectrum(w, h, title, left=('500 sq ft ADU', 'from 5 business days · from $6,000'), right=('4,000 sq ft house', 'from 10 business days · from $17,000'), sub=None, tiles=None, cta=None, url=None, bg=DARK):
     img = canvas(w, h, bg); d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = safe(w, h)
     y = y0 + 10
@@ -253,7 +253,7 @@ def save(img, path):
 # ─── concepts ─────────────────────────────────────────────────────────────────
 HG = lambda n: HOME / f'hero-grid-{n:02d}.jpg'
 URL = 'velocitystud.io'
-SOLUTION = 'Full permit sets for ADUs and homes under 3,000 sq ft, in one to two weeks.'
+SOLUTION = 'Full permit sets for ADUs and homes under 3,000 sq ft, from 5 business days.'
 
 
 def build_V1(ratio):
@@ -261,7 +261,7 @@ def build_V1(ratio):
     p = TMP / f'v1-{ratio}'; p.mkdir(exist_ok=True)
     g = grid_png(w, h, [HG(n) for n in range(1, 25)] * 2)  # 16 rows: never scrolls off the end
     save(g, p / 'grid.png'); seg_scroll_grid(p / 'grid.png', 1.2, p / 's1.mp4', w, h, px_per_s=int(h * 0.55))
-    save(overlay_caption(w, h, 'Permit-ready in 5 days.', pos='top'), p / 'o1.png')
+    save(overlay_caption(w, h, 'Permit-ready from 5 days.', pos='top'), p / 'o1.png')
     seg_from_clip(p / 's1.mp4', p / 'o1.png', 1.2, p / 's1b.mp4', w, h); segs.append(p / 's1b.mp4')
     # snap to one stamped floor plan
     plan = canvas(w, h, DARK); x0, y0, x1, y1 = safe(w, h); tw = x1 - x0; th = int(tw * 2 / 3)
@@ -283,17 +283,17 @@ def build_V2(ratio):
     seg_from_clip(HOME / 'pain-desk.mp4', p / 'blank.png', 1.5, p / 's1.mp4', w, h); segs.append(p / 's1.mp4')
     save(overlay_caption(w, h, 'Still waiting on your drafter?', pos='top'), p / 'o2.png'); seg_from_clip(HOME / 'pain-desk.mp4', p / 'o2.png', 2.0, p / 's2.mp4', w, h, start=1.5); segs.append(p / 's2.mp4')
     save(overlay_caption(w, h, 'Days for a reply. Weeks per round. Months for a permit.', pos='top', size=int(w * 0.05)), p / 'o2b.png'); seg_from_clip(HOME / 'pain-desk.mp4', p / 'o2b.png', 2.0, p / 's2b.mp4', w, h, start=3.5); segs.append(p / 's2b.mp4')
-    save(overlay_caption(w, h, 'One architect on your project, and only yours. Full permit sets in one to two weeks.', size=int(w * 0.055)), p / 'o3.png'); seg_from_clip(HOME / 'solution-call.mp4', p / 'o3.png', 3.0, p / 's3.mp4', w, h, start=1); segs.append(p / 's3.mp4')
-    save(card_text(w, h, '5 days for an ADU. 10 for a house.', sub='From $6,000. Stamped by a California licensed architect.'), p / 'c4.png'); seg_from_png(p / 'c4.png', 1.8, p / 's4.mp4', w, h, zoom=True); segs.append(p / 's4.mp4')
+    save(overlay_caption(w, h, 'One architect on your project, and only yours. Full permit sets from 5 business days.', size=int(w * 0.055)), p / 'o3.png'); seg_from_clip(HOME / 'solution-call.mp4', p / 'o3.png', 3.0, p / 's3.mp4', w, h, start=1); segs.append(p / 's3.mp4')
+    save(card_text(w, h, 'From 5 days for an ADU. From 10 for a house.', sub='From $6,000. Stamped by a California licensed architect.'), p / 'c4.png'); seg_from_png(p / 'c4.png', 1.8, p / 's4.mp4', w, h, zoom=True); segs.append(p / 's4.mp4')
     save(card_text(w, h, 'See if you qualify.', sub='Two minutes. Then a 15-minute call with your exact price.', cta='See if you qualify', url=URL), p / 'c5.png'); seg_from_png(p / 'c5.png', 2.2, p / 's5.mp4', w, h); segs.append(p / 's5.mp4')
     concat(segs, OUT / f'V2-{ratio}.mp4')
 
 
 def build_I1(ratio):
     w, h = RATIOS[ratio]
-    adu = card_spectrum(w, h, 'From $6,000 and 5 days for a small ADU.', sub='Fixed fee by size and location. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(2), HG(3), HG(8)], cta='See if you qualify', url=URL)
+    adu = card_spectrum(w, h, 'Small ADUs start at $6,000 and 5 days.', sub='Fixed fee by size and location. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(2), HG(3), HG(8)], cta='See if you qualify', url=URL)
     save(adu, OUT / f'I1-adu-{ratio}.jpg')
-    house = card_spectrum(w, h, 'From $17,000 and 10 days for a large home.', sub='Fixed fee by size and location. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(14), HG(11), HG(22)], cta='See if you qualify', url=URL)
+    house = card_spectrum(w, h, 'Large homes start at $17,000 and 10 days.', sub='Fixed fee by size and location. Days by size. Stamped by a California licensed architect, structural, MEP, and Title 24 included.', tiles=[HG(14), HG(11), HG(22)], cta='See if you qualify', url=URL)
     save(house, OUT / f'I1-house-{ratio}.jpg')
 
 
@@ -302,7 +302,7 @@ def build_I2(ratio):
     img = canvas(w, h, FOREST); d = ImageDraw.Draw(img)
     x0, y0, x1, y1 = safe(w, h)
     y = draw_block(d, (x0, y0 + 10, x1, y1), 'The city takes 60 days to review an ADU.', int(w * 0.082), WHITE)
-    y = draw_block(d, (x0, y + 30, x1, y1), 'We take 5 to draw it.', int(w * 0.082), GOLD_LT, y=y + 30)
+    y = draw_block(d, (x0, y + 30, x1, y1), 'We can draw it in 5.', int(w * 0.082), GOLD_LT, y=y + 30)
     y = draw_block(d, (x0, y + 40, x1, y1), 'Stamped, permit-ready, and every plan check comment answered within 3 business days.', int(w * 0.036), '#D9D4CA', False, y=y + 40)
     tw = int((x1 - x0) * 0.5); th = int(tw * 2 / 3)
     tt = tile(HG(3), tw, th); img.paste(tt, (x1 - tw, y1 - th - 150), tt)
@@ -365,7 +365,7 @@ def build_C(ratio):
     """Ad C: the whole house. Three photographed scenes, Video 3 cadence, true numbers, end card."""
     w, h = RATIOS[ratio]; segs = []
     p = TMP / f'c-{ratio}'; p.mkdir(exist_ok=True)
-    segs.append(scene(p, 's1', HOME / 'ad-c-house.jpg', ['Permit-ready drawings', 'in 5 to 10', 'business days'], 5.0, w, h))
+    segs.append(scene(p, 's1', HOME / 'ad-c-house.jpg', ['Permit-ready drawings', 'from 5', 'business days'], 5.0, w, h))
     segs.append(scene(p, 's2', HOME / 'ad-c-review.jpg', ['Architecture, structural,', 'MEP and Title 24.', 'One contract.'], 5.0, w, h, pos='bottom'))
     segs.append(scene(p, 's3', HOME / 'ad-c-stamp.jpg', ['Stamped by a California', 'licensed architect.'], 4.0, w, h))
     save(card_text(w, h, 'Months to a permit is normal. It should not be.', sub='ADUs, remodels, new homes and duplexes across California. Fixed fee, quoted before you pay.', cta='See if you qualify', url=R3_URL, bg=FOREST), p / 'c4.png')
@@ -407,15 +407,15 @@ def build_D(ratio):
     """Ad D: carry. A graded duplex lot, the cost of waiting, our timeline, quoted."""
     image_ad(ratio, HOME / 'ad-d-duplex-site.jpg',
              'Every month without a permit is a loan payment on dirt.',
-             'Duplex to fourplex permit sets in 10 to 15 business days. Architecture, structural, MEP and Title 24 under one contract, quoted in writing within one business day.',
+             'Duplex to fourplex permit sets from 10 business days. Architecture, structural, MEP and Title 24 under one contract, quoted in writing within one business day.',
              'Get a quote', 'D-carry', bg=DARK)
 
 
 def build_E(ratio):
     """Ad E: same plan, next lot. A builder, repeat sets, priced per set."""
     image_ad(ratio, HOME / 'ad-e-builder.jpg',
-             'Your plan. New lot. Permit set in a week.',
-             'We adapt your plan to each lot, re-run structural and Title 24, and stamp a permit-ready set in 5 to 7 business days. Repeat sets for builders, priced per set after the first.',
+             'Your plan. New lot. Permit set from 5 business days.',
+             'We adapt your plan to each lot, re-run structural and Title 24, and stamp a permit-ready set from 5 business days. Repeat sets for builders, priced per set after the first.',
              'Talk to Richman', 'E-builder', bg=FOREST)
 
 
@@ -443,7 +443,7 @@ def build_G(ratio):
     """Ad G: the garage is already built. Garage-to-ADU conversion."""
     round4(ratio, 'G-garage', [
         (HOME / 'ad-g-garage.jpg', ['Your garage is', 'already built.'], 4.0, 'top'),
-        (HOME / 'ad-g-inside.jpg', ['Permit-ready ADU plans', 'in 5 business days.'], 5.0, 'top'),
+        (HOME / 'ad-g-inside.jpg', ['Permit-ready ADU plans', 'from 5 business days.'], 5.0, 'top'),
         (HOME / 'ad-c-stamp.jpg', ['Stamped by a California', 'licensed architect.'], 4.0, 'top'),
     ], 'No new foundation to pour.',
         'We tell you in our first email if your lot needs a survey or soils report. ' + R4_FEES)
@@ -454,16 +454,16 @@ def build_H(ratio):
     round4(ratio, 'H-family', [
         (HOME / 'ad-h-family.jpg', ['Room for', 'family.'], 4.0, 'top'),
         (HOME / 'ad-h-basement.jpg', ['Inside the walls', 'you already have.'], 5.0, 'top'),
-        (HOME / 'ad-c-stamp.jpg', ['Permit-ready in', '5 business days.'], 4.0, 'top'),
+        (HOME / 'ad-c-stamp.jpg', ['Permit-ready from', '5 business days.'], 4.0, 'top'),
     ], 'An interior ADU, permit-ready.',
         'Conversions inside your existing walls across California. Structural, MEP and Title 24 included. ' + R4_FEES)
 
 
 def build_R(ratio):
-    """Ad R: walls coming out? Remodel permit set in 7 business days."""
+    """Ad R: walls coming out? Remodel permit set from 7 business days."""
     round4(ratio, 'R-remodel', [
         (HOME / 'ad-r-studs.jpg', ['Walls', 'coming out?'], 4.0, 'top'),
-        (HOME / 'ad-r-plans.jpg', ['Stamped remodel plans', 'in 7 business days.'], 5.0, 'bottom'),
+        (HOME / 'ad-r-plans.jpg', ['Stamped remodel plans', 'from 7 business days.'], 5.0, 'bottom'),
         (HOME / 'ad-c-stamp.jpg', ['Structural, MEP and', 'Title 24 included.'], 4.0, 'top'),
     ], 'Tired of waiting on remodel drawings?',
         'Kitchens, baths and moved walls across California, drawn, engineered and stamped by one team. ' + R4_FEES)
@@ -501,7 +501,7 @@ def build_S2(ratio):
     round5(ratio, 'S2-docs', [
         (HOME / 'ad-s2-docs.jpg', ['A survey', 'on hand?'], 4.0, 'top'),
         (HOME / 'ad-s-redraw.jpg', ['Then work can', 'start sooner.'], 5.0, 'top'),
-        (HOME / 'ad-c-stamp.jpg', ['Ready to submit 5 to 10 business', 'days after we start.'], 4.0, 'top'),
+        (HOME / 'ad-c-stamp.jpg', ['Ready to submit from 5 business', 'days after we start.'], 4.0, 'top'),
     ], 'Bring what you already have.',
         'Survey, soils report, arborist report or plans from an earlier designer. In our first email we check what your project needs and ask local firms for quotes on anything missing. ADUs, large additions and new homes across California. ' + R5_FEES)
 

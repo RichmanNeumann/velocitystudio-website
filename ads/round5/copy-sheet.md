@@ -1,5 +1,7 @@
 # Round five ad kit (2026-12-03) · copy sheet
 
+> Timeline update, 2026-12-06 (Richman): delivery is "from 5 business days" (ready to submit from 5 business days after we start), never a fixed range or a fixed number, because several projects take more than 10 days. The timeline lines below now say "from N business days". Any ad already live with the old wording needs the same change in Ads Manager, and any rendered image or video that shows the old wording needs a re-render.
+
 Why: Richman wants projects that are unblocked to submit. Owners whose permit stalled with an earlier designer, or who already paid for a survey, soils report or plans, usually hold the documents that otherwise take weeks to get. Minimum project size is a full ADU, so the copy speaks to ADUs, additions and new homes only.
 
 Format: the ad C cadence (three photographed scenes with a slow push-in, big captions, an end card), muted, 16.5 s, in `4x5`, `9x16`, `1x1`. No dollar figure. Stills: `images/home/ad-s-stalled.jpg`, `ad-s-redraw.jpg`, `ad-s2-docs.jpg` (Gemini `gemini-3-pro-image-preview`, prompts in `docs/homepage-image-prompts.md`, round five), plus `ad-c-stamp.jpg`. Builders S and S2 in `scripts/build-ads.py`. AI disclosure on (`self_ai_disclosure` OPT_IN).
@@ -18,10 +20,10 @@ No speed claim: no turnaround for stalled-permit redraws is approved (coordinato
 
 ## S2 · A survey on hand (video)
 
-- Primary text: Some lots need a survey or soils report before drawings can start, and drawing the full set before they arrive can mean drawing twice. If you already have yours, or plans from an earlier designer, send them with your first reply. We check which documents your ADU, large addition or new home needs and ask local firms for quotes on anything missing. Once the documents your lot needs are in hand, we start, and you get the stamped set ready to submit 5 to 10 business days later, by project size. Business days count from the day we start. Enter your address for a free rundown with the fee for your property.
+- Primary text: Some lots need a survey or soils report before drawings can start, and drawing the full set before they arrive can mean drawing twice. If you already have yours, or plans from an earlier designer, send them with your first reply. We check which documents your ADU, large addition or new home needs and ask local firms for quotes on anything missing. Once the documents your lot needs are in hand, we start, and you get the stamped set ready to submit from 5 business days later. Larger projects take longer. Business days count from the day we start. Enter your address for a free rundown with the fee for your property.
 - Headline: A survey on hand can mean an earlier start.
 - Description: Fees follow local market rates.
-- Scenes: "A survey on hand?" · "Then work can start sooner." · "Ready to submit 5 to 10 business days after we start." · end card "Bring what you already have." with "Survey, soils report, arborist report or plans from an earlier designer. In our first email we check what your project needs and ask local firms for quotes on anything missing. ADUs, large additions and new homes across California. Business days count from the day we start. Fees follow local market rates. Your free rundown gives the fee for your address."
+- Scenes: "A survey on hand?" · "Then work can start sooner." · "Ready to submit from 5 business days after we start." · end card "Bring what you already have." with "Survey, soils report, arborist report or plans from an earlier designer. In our first email we check what your project needs and ask local firms for quotes on anything missing. ADUs, large additions and new homes across California. Business days count from the day we start. Fees follow local market rates. Your free rundown gives the fee for your address."
 - Tag: `S2`
 
 ## S3 · Stalled permit, 3 to 5 day pickup (video, the S videos unchanged)

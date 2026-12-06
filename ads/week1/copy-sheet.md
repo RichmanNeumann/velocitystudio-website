@@ -1,5 +1,7 @@
 # Week-one ad kit · copy sheet
 
+> Timeline update, 2026-12-06 (Richman): delivery is "from 5 business days" (ready to submit from 5 business days after we start), never a fixed range or a fixed number, because several projects take more than 10 days. The timeline lines below now say "from N business days". Any ad already live with the old wording needs the same change in Ads Manager, and any rendered image or video that shows the old wording needs a re-render.
+
 Pricing note (2026-12-02): fees now follow local market rates (sales decision D33), so every price below is a range or a "from" price that matches the website. The ads that ran with the old fixed fees (I1-adu, V1) were paused on 2026-12-02 and replaced in round four (`ads/round4/copy-sheet.md`).
 
 Files in this folder: `V1-*.mp4`, `V2-*.mp4`, `I1-adu-*.jpg`, `I1-house-*.jpg`, `I2-*.jpg`, each in `4x5` (1080x1350, feed), `9x16` (1080x1920, Reels and Stories), `1x1` (1080x1080). Videos are H.264, muted, captions burned in; V1 is 13 s, V2 is 12.5 s.
@@ -17,38 +19,38 @@ Files in this folder: `V1-*.mp4`, `V2-*.mp4`, `I1-adu-*.jpg`, `I1-house-*.jpg`, 
 
 ## V1 · Days, not months (video, control)
 
-- Primary text: Waiting months for drawings? We deliver full permit sets for ADUs and homes under 3,000 sq ft in one to two weeks, priced by size from $6,000 and stamped by a California licensed architect. Two minutes to see if your lot qualifies.
+- Primary text: Waiting months for drawings? We deliver full permit sets for ADUs and homes under 3,000 sq ft from 5 business days, priced by size from $6,000 and stamped by a California licensed architect. Two minutes to see if your lot qualifies.
 - Headline: Permit plans in days, not months.
 - Description: ADUs from $6,000. Homes from $12,800. Fees follow local market rates.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=V1
-- On-screen beats: 0-1.5 s hero grid scroll, "Permit-ready in 5 days." · 1.5-3.5 s "Waiting months for drawings?" · 3.5-6.5 s live-session clip, the solution line · 6.5-8.5 s price spectrum, "From $6,000." · 8.5-10.5 s sheet stack, "Every sheet the city asks for." · 10.5-13 s CTA.
+- On-screen beats: 0-1.5 s hero grid scroll, "Permit-ready from 5 days." · 1.5-3.5 s "Waiting months for drawings?" · 3.5-6.5 s live-session clip, the solution line · 6.5-8.5 s price spectrum, "From $6,000." · 8.5-10.5 s sheet stack, "Every sheet the city asks for." · 10.5-13 s CTA.
 
 ## V2 · Still waiting on your drafter? (video, pain hook)
 
-- Primary text: If your architect takes days to reply and weeks per round of drawings, you are paying for their other projects. We put one production architect on yours and deliver a stamped, permit-ready set in one to two weeks. ADUs from $6,000.
+- Primary text: If your architect takes days to reply and weeks per round of drawings, you are paying for their other projects. We put one production architect on yours and deliver a stamped, permit-ready set from 5 business days. ADUs from $6,000.
 - Headline: Your plans, on the date we promised.
 - Description: One architect on your project, and only yours.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=V2
-- On-screen beats: 0-1.5 s pain clip, no text · 1.5-3.5 s "Still waiting on your drafter?" · 3.5-5.5 s "Days for a reply. Weeks per round. Months for a permit." · 5.5-8.5 s live-session clip, "One architect on your project, and only yours. Full permit sets in one to two weeks." · 8.5-10.3 s "5 days for an ADU. 10 for a house." · 10.3-12.5 s CTA.
+- On-screen beats: 0-1.5 s pain clip, no text · 1.5-3.5 s "Still waiting on your drafter?" · 3.5-5.5 s "Days for a reply. Weeks per round. Months for a permit." · 5.5-8.5 s live-session clip, "One architect on your project, and only yours. Full permit sets from 5 business days." · 8.5-10.3 s "From 5 days for an ADU. From 10 for a house." · 10.3-12.5 s CTA.
 
 ## I1-adu · Price-and-days ladder, ADU end (image)
 
-- Primary text: Getting quotes that take a meeting to produce? Full permit sets for ADUs and homes under 3,000 sq ft, in one to two weeks. Fixed fee by size and location, days by size, stamped by a California licensed architect with structural, MEP, and Title 24 included.
+- Primary text: Getting quotes that take a meeting to produce? Full permit sets for ADUs and homes under 3,000 sq ft, from 5 business days. Fixed fee by size and location, days by size, stamped by a California licensed architect with structural, MEP, and Title 24 included.
 - Headline: Fixed fee for your property, from $6K.
-- Description: Small ADU: 5 business days, $6,000 to $8,100.
+- Description: Small ADU: from 5 business days, $6,000 to $8,100.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=I1-adu
 
 ## I1-house · Price-and-days ladder, house end (image)
 
 - Primary text: same as I1-adu.
 - Headline: Fixed fee for your property, from $6K.
-- Description: Large home: 10 business days, $17,000 to $26,900.
+- Description: Large home: from 10 business days, $17,000 to $26,900.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=I1-house
 
 ## I2 · 60 days versus 5 (image)
 
-- Primary text: State law gives the city 60 days to review an ADU. Most drafters take longer than that just to hand you the set. We deliver a stamped, permit-ready set in 5 business days and answer every plan check comment within 3 business days until the permit issues.
-- Headline: Permit-ready in 5 business days.
+- Primary text: State law gives the city 60 days to review an ADU. Most drafters take longer than that just to hand you the set. We deliver a stamped, permit-ready set from 5 business days and answer every plan check comment within 3 business days until the permit issues.
+- Headline: Permit-ready from 5 business days.
 - Description: Stamped by a California licensed architect.
 - URL: https://velocitystud.io/?utm_source=meta&utm_medium=paid&utm_campaign=fasttrack-w1&utm_content=I2
 

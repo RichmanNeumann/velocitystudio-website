@@ -1,5 +1,7 @@
 # Round three ad proposals (Nov 4)
 
+> Timeline update, 2026-12-06 (Richman): delivery is "from 5 business days" (ready to submit from 5 business days after we start), never a fixed range or a fixed number, because several projects take more than 10 days. The timeline lines below now say "from N business days". Any ad already live with the old wording needs the same change in Ads Manager, and any rendered image or video that shows the old wording needs a re-render.
+
 Why Video 3 keeps winning, from the creative itself (17 s, three stock scenes, bold text cards):
 
 | Seconds | Picture | Text on screen |
@@ -22,9 +24,9 @@ The "3 days" line is wrong and should go. It lives in the body text, not in the 
 
 Meta does not let a running ad's creative be edited, so this is a duplicate ad with new copy in the same ad set, old one paused once the new one has spend. Proposed body:
 
-> Tired of waiting months just to break ground? Velocity Studio compresses preconstruction into days, not months: discovery to permit-ready drawings in 5 to 10 business days, with architecture, structural, MEP and Title 24 under one contract. California only. Chat for free.
+> Tired of waiting months just to break ground? Velocity Studio compresses preconstruction into days, not months: permit-ready drawings from 5 business days after we start, with architecture, structural, MEP and Title 24 under one contract. California only. Chat for free.
 
-Title: "Velocity Studio: Permit-ready in 5 to 10 business days". CTA stays Contact Us. Same video.
+Title: "Velocity Studio: Permit-ready from 5 business days". CTA stays Contact Us. Same video.
 
 ## Three new ads in the Video 3 pattern
 
@@ -40,7 +42,7 @@ Three scenes, 5 to 6 s each, slow push-in, same text-card style as Video 3.
 | 2 | `ad-c-review.jpg · 9:16` Documentary photograph, 35mm, natural window light. A general contractor in his fifties, work shirt, and a woman in her forties in a blazer lean over a full-size plan set spread on a plywood table inside a framed house, pencils and a tape measure on the sheets, both looking at the same drawing, relaxed. No text, logos or watermarks. | ARCHITECTURE, STRUCTURAL,<br>MEP AND TITLE 24.<br>ONE CONTRACT. |
 | 3 | `ad-c-stamp.jpg · 9:16` Close-up, 50mm, shallow depth of field. A hand pressing an architect's round seal onto the title block of a construction drawing, blue-line floor plan visible, a cup of coffee and a laptop blurred behind. Warm desk light. No legible text on the sheet, no logos. | STAMPED BY A CALIFORNIA<br>LICENSED ARCHITECT.<br>SEE IF YOU QUALIFY. |
 
-Body: "Months to a permit is normal. It should not be. Velocity Studio draws, engineers and stamps your permit set in 5 to 10 business days: ADUs, remodels, new homes and duplexes across California. Fixed fee, quoted before you pay." Title: "Permit-ready in days, not months". CTA: Learn More to the homepage.
+Body: "Months to a permit is normal. It should not be. Velocity Studio draws, engineers and stamps your permit set from 5 business days after we start: ADUs, remodels, new homes and duplexes across California. Fixed fee, quoted before you pay." Title: "Permit-ready in days, not months". CTA: Learn More to the homepage.
 
 ### D. "Carry" (developer, image)
 
@@ -48,17 +50,17 @@ One still, copy laid over the quiet lower half.
 
 `ad-d-duplex-site.jpg · 4:5` Documentary photograph, 35mm, overcast midday. A cleared and graded infill lot in a California city, orange survey stakes and string lines marking a duplex footprint, a silt fence, a portable toilet, a parked white pickup, neighboring 1950s houses on both sides, power lines. Nothing built yet. Lower third of the frame is bare graded dirt in soft shadow so copy can be laid over it. No people, no text, logos or watermarks.
 
-On the image: "Every month without a permit is a loan payment on dirt." / "Duplex to fourplex permit sets: 10 to 15 business days, one contract, quoted in writing in one business day." Button: "Get a quote".
+On the image: "Every month without a permit is a loan payment on dirt." / "Duplex to fourplex permit sets from 10 business days, one contract, quoted in writing in one business day." Button: "Get a quote".
 
-Body: "If you are carrying a lot, the slow part is not the city. It is the four months the drawings take. Velocity Studio delivers full permit sets for duplexes, fourplexes and homes in 10 to 15 business days, with structural, MEP and Title 24 included and a California architect's stamp. Builders and developers get a call, not a form." Title: "Permit set for your duplex in 10 to 15 business days". CTA: Get Quote to the homepage. Audience note: same ad set, but worth a separate ad set with Advantage+ off and interests "real estate development, general contractor, house flipping" if the shared set starves it.
+Body: "If you are carrying a lot, the slow part is not the city. It is the four months the drawings take. Velocity Studio delivers full permit sets for duplexes, fourplexes and homes from 10 business days after we start, with structural, MEP and Title 24 included and a California architect's stamp. Builders and developers get a call, not a form." Title: "Permit set for your duplex from 10 business days". CTA: Get Quote to the homepage. Audience note: same ad set, but worth a separate ad set with Advantage+ off and interests "real estate development, general contractor, house flipping" if the shared set starves it.
 
 ### E. "Same plan, next lot" (builder, image)
 
 `ad-e-builder.jpg · 4:5` Documentary photograph, 35mm, late afternoon. A builder in his forties, hi-vis vest over a hoodie, stands at the tailgate of a pickup with a rolled plan set under one arm and a phone in the other hand, two freshly framed single-story houses of the same design behind him on adjacent lots in a new California subdivision, a third lot still dirt. He is looking at the camera, half-smiling, as if mid-call. Lower third is the tailgate and gravel in shadow for copy. No text, logos or watermarks.
 
-On the image: "Your plan. New lot. Permit set in a week." / "Repeat sets for builders, priced per set after the first." Button: "Talk to Richman".
+On the image: "Your plan. New lot. Permit set from 5 business days." / "Repeat sets for builders, priced per set after the first." Button: "Talk to Richman".
 
-Body: "Build the same house more than once? We adapt your plan to each lot, re-run structural and Title 24, and stamp a permit-ready set in 5 to 7 business days. One architect per building, priced per set." Title: "Repeat permit sets for builders". CTA: Contact Us.
+Body: "Build the same house more than once? We adapt your plan to each lot, re-run structural and Title 24, and stamp a permit-ready set from 5 business days after we start. One architect per building, priced per set." Title: "Repeat permit sets for builders". CTA: Contact Us.
 
 ## What I would run
 
