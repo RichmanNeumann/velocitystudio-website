@@ -383,8 +383,7 @@ PAGES.append(dict(
         h2="You want the space soon. The drawings take months.",
         lead=('<p class="lead">You want a unit for your parents, privacy for a grown child, or a place to rent '
               'out. Then the designer takes weeks to reply, the price moves, and nobody can tell you what the '
-              'city will ask for.</p>'
-              '<p class="lead" style="margin-bottom:0">This is what owners tell us on the first call.</p>'),
+              'city will ask for.</p>'),
         cards=[
             ("What owners worry about", [
                 "<b>Time.</b> The last firm was very slow. I lost months waiting on drawings.",
@@ -401,7 +400,7 @@ PAGES.append(dict(
     solution=dict(
         eyebrow="How we do it",
         h2="One team draws, engineers, and stamps your ADU in 5 to 7 business days.",
-        lead=("ADUs are most of what we draw. Walls, roofs, kitchens, baths, details, and structure are already in "
+        lead=("Walls, roofs, kitchens, baths, details, and structure are already in "
               "our library, so we fit them to your lot and your layout instead of starting from a blank sheet."),
         bullets=[
             ("A real price first.", "Send your address and Richman, our founding architect, emails you our price, "
@@ -425,12 +424,12 @@ PAGES.append(dict(
             group("ADU"),
             '<div class="group">\n        <header><h3>Conversion</h3><span class="grange">inside existing walls · 5 business days</span></header>\n        '
             + grow("Garage or interior ADU conversion")
-            + '\n        <div class="gfoot">The walls already exist, so there is less to draw and fewer site questions.</div>\n      </div>'),
+            + '\n        <div class="gfoot">Scope is confirmed in writing, before you pay.</div>\n      </div>'),
         cards=[
-            ("Weeks, not months", "Your permit-ready set in 5 to 7 business days from the day we start, by size."),
-            ("One contract", "Architecture, structural, MEP, and Title 24 in one fee range, so you are not paying "
+            ("Your set in 5 to 7 business days.", "Your permit-ready set is done 5 to 7 business days from the day we start, by size."),
+            ("One contract covers it.", "Architecture, structural, MEP, and Title 24 come in one fee range, so you are not paying "
              "three firms."),
-            ("No surprises", "Scope is confirmed in writing before you pay, and design changes after sign-off are "
+            ("The scope is set before you pay.", "Scope is confirmed in writing before you pay, and design changes after sign-off are "
              "quoted before we start them."),
         ],
     ),
@@ -442,8 +441,7 @@ PAGES.append(dict(
         faq("Do I need a survey before I contact you?"),
         new_faq("Can I convert my garage into an ADU?",
                 "Yes. A garage or interior ADU conversion inside the existing walls is $6K to $9K and 5 business "
-                "days, by location. Because the building already exists, there is less to draw and we can often "
-                "start sooner. Our first email tells you what your city needs."),
+                "days, priced by location. Our first email tells you which documents your city needs, if any."),
         faq("Why not my city's free pre-approved ADU plans?"),
         faq("Can I change things?"),
         faq("Do you build it, or find me a contractor?"),
@@ -461,7 +459,7 @@ PAGES.append(dict(
 # 3b. Fire rebuilds
 PAGES.append(dict(
     slug="fire-rebuild",
-    title="Fire rebuild permit sets for the Palisades, Altadena, and Los Angeles. Velocity Studio.",
+    title="Fire rebuild permit sets for the Palisades, Altadena, and Malibu. Velocity Studio.",
     description=("Stamped, permit-ready drawings to rebuild a home lost in the Palisades or Eaton fire. We check "
                  "the like-for-like path for your parcel. Homes in 8 to 10 business days by size. Fees follow "
                  "local market rates."),
@@ -470,8 +468,7 @@ PAGES.append(dict(
     hero=dict(
         h1="Rebuilding after the fire? <em>Permit-ready plans in days.</em>",
         stops_label="Home sizes, largest to smallest",
-        cap=("Like-for-like or larger, in the Palisades, Altadena, and across Los Angeles. Priced by size and "
-             "location."),
+        cap=("Like-for-like or larger, in the Palisades, Malibu, and Altadena. Priced by size and location."),
         sub="Stamped by a California licensed architect. Structural, MEP, and Title 24 included.",
         cta="Get your rebuild price and permit path",
     ),
@@ -481,10 +478,9 @@ PAGES.append(dict(
     problem=dict(
         eyebrow="Where most owners are",
         h2="You lost your home. Now every step of the rebuild feels slow.",
-        lead=('<p class="lead">Most owners we talk to want to rebuild what they had, on the same lot, without new '
+        lead=('<p class="lead">Many owners we talk to want to rebuild what they had, on the same lot, without new '
               'hearings. Then they find the drawings alone can take months, and the rules change from one side '
-              'of a city line to the other.</p>'
-              '<p class="lead" style="margin-bottom:0">This is what we hear on the first call.</p>'),
+              'of a city line to the other.</p>'),
         cards=[
             ("What owners ask us", [
                 "<b>The path.</b> Can I rebuild what we had without a coastal permit or design review?",
@@ -495,22 +491,24 @@ PAGES.append(dict(
             ("If you need to show progress", [
                 "<b>A date to meet.</b> If you need to show rebuild progress by a certain date, a slow designer is a real problem.",
                 "<b>An honest answer.</b> Put your date in the form. We will tell you plainly whether we can meet it.",
-                "<b>Drawings to point to.</b> A stamped, permit-ready set is a concrete step you can show.",
+                "<b>What we cannot say.</b> We cannot tell you what your insurer or a benefit program will accept. We can share the drawings and our schedule with whoever you work with.",
             ]),
         ],
     ),
     solution=dict(
         eyebrow="How we help",
         h2="We know the City and County rebuild paths, and we draw the whole set in days.",
-        lead=("The City of Los Angeles, LA County, and Malibu each run their own fire-rebuild rules. We check "
+        lead=("The City of Los Angeles, Malibu, and LA County (for Altadena) each run their own fire-rebuild "
+              "rules under the state's emergency orders, and their size limits differ. We check "
               "which one covers your lot before you pay anything."),
         bullets=[
             ("The like-for-like path, checked first.", "In general, a home rebuilt close to its old size and "
-             "place can skip the coastal permit and environmental review that slow other projects down. We check "
-             "your parcel and tell you in our first email whether your plan fits that path, or what it takes to "
-             "add space. The city or county makes the final call."),
+             "place gets the simplest path, without the environmental review that slows other projects down. "
+             "Near the coast, it can also skip the coastal permit. We check your parcel and tell you in our first email whether "
+             "your plan fits that path, or what it takes to add space. These rules come from emergency orders that "
+             "can change, and the city or county makes the final call."),
             ("Rebuilds we have drawn.", "We have drawn rebuilds in the Palisades and in Altadena, and we have "
-             "worked through LA County's fire-rebuild plan check comments on them, item by item."),
+             "worked through LA County's fire-rebuild plan check comments on our Altadena work, item by item."),
             ("Your old house as a starting point.", "Old plans, a past permit, photos, or a survey all help us "
              "match what was there. Send whatever you have. None is fine too."),
             ("Everything in one set.", "Architecture, structural, MEP, Title 24, and the site and drainage plan in "
@@ -539,9 +537,9 @@ PAGES.append(dict(
         body='    <div class="groups">\n      %s\n    </div>' % group("New home or duplex").replace(
             '<div class="group">', '<div class="group group-wide">', 1),
         cards=[
-            ("Days, not months", "Your permit-ready set in 8 to 10 business days from the day we start, by size."),
-            ("One contract", "Architecture, structural, MEP, Title 24, and the site plan in one fee range."),
-            ("The right path", "We check the like-for-like path before you pay, so you do not draw a house that "
+            ("Your set in 8 to 10 business days.", "Your permit-ready set is done 8 to 10 business days from the day we start, by size."),
+            ("One contract covers it.", "Architecture, structural, MEP, Title 24, and the site plan come in one fee range."),
+            ("We check the path first.", "We check the like-for-like path before you pay, so you do not draw a house that "
              "needs a hearing you did not plan for."),
         ],
         after="    " + ADDONS,
@@ -556,10 +554,7 @@ PAGES.append(dict(
         new_faq("Do you help with insurance?",
                 "No. We do not give insurance or legal advice. We design, engineer, and permit your home, and we "
                 "can share the drawings and our schedule with whoever you work with."),
-        new_faq("Do I need a new survey?",
-                "A new home needs a topographic survey of the lot, because we draw the house on it. If you already "
-                "have one, send it with your first reply. If not, we can ask local surveyors for quotes right "
-                "away, and your delivery days count from the day it arrives."),
+        faq("Do I need a survey before I contact you?"),
         new_faq("Does the timeline include the city's review?",
                 "No. You get a submittable set in 8 to 10 business days, by size, counted from the day we start. "
                 "Then the city or county reviews it. We answer their comments within 3 business days until the "
@@ -582,7 +577,7 @@ PAGES.append(dict(
     slug="stalled-permit",
     title="Restart a stalled permit. Velocity Studio, California.",
     description=("Permit stuck in plan check with another designer? We take over stalled permit sets anywhere in "
-                 "California and can usually pick up the open round of plan check comments in 3 to 5 business days."),
+                 "California. " + STALLED_CLAIM.split(", and then")[0] + "."),
     nav=[("problem", "Sound familiar"), ("solution", "How we restart it"), ("pricing", "What it is worth"),
          ("how", "How it works"), ("answers", "Answers")],
     hero=dict(
@@ -593,15 +588,13 @@ PAGES.append(dict(
         cta="Send us your stalled project",
     ),
     stops=[("Send what you have", "Plans, the city's comments, survey, reports"),
-           ("Usually 3 to 5 business days", "to pick up the open round of comments"),
+           ("Usually 3 to 5 business days", "to pick up the open round. Stalled sets vary."),
            ("Then to the finish line", "We stay on it until the permit issues")],
     problem=dict(
         eyebrow="Sound familiar?",
         h2="Your designer went quiet, and the city is waiting on you.",
         lead=('<p class="lead">The set went in. The comments came back. Then each round took weeks, or your '
-              'designer stopped answering, and now nobody is sure what is left to fix.</p>'
-              '<p class="lead" style="margin-bottom:0">This is what we hear from owners and builders who come '
-              'to us with a stalled permit.</p>'),
+              'designer stopped answering, and now nobody is sure what is left to fix.</p>'),
         cards=[
             ("If it is your home", [
                 "<b>Months lost.</b> We have been in plan check for months, and every round takes weeks.",
@@ -622,9 +615,9 @@ PAGES.append(dict(
               "the city's plan check comments, and the survey and reports you already have. We redraw the set "
               "and work through the city's comments so it is ready to resubmit."),
         bullets=[
-            ("You keep what you paid for.", "Your survey and reports carry over. If they are already done, we can "
+            ("You keep what you paid for.", "Your survey and reports can usually be reused if they still fit the project. If they are already done, we can "
              "start as soon as the agreement is signed and the deposit is paid."),
-            ("The open round, picked up fast.", STALLED_CLAIM),
+            ("The open round, picked up.", STALLED_CLAIM),
             ("One model behind every sheet.", "We rebuild your set in our own 3D model, so a change on one sheet "
              "carries to the plans, elevations, sections, structural, and MEP at once."),
             ("Every discipline in one place.", "Architecture, structural, MEP, and Title 24 under one contract, so "
@@ -642,11 +635,11 @@ PAGES.append(dict(
                "timing for your project. Fees follow local market rates."),
         body="",
         cards=[
-            ("Usually 3 to 5 business days", "to pick up the open round of plan check comments, from the day we "
-             "start. Stalled permits vary in how complete they are."),
-            ("No starting over", "Your survey, soils report, and other reports carry over, so the project is "
-             "ready to work on right away."),
-            ("To the finish line", "We stay on each later round of comments until the permit issues. We cannot "
+            ("We usually pick up the open round in 3 to 5 business days.", "Counted from the day we start. "
+             "Stalled permits vary in how complete they are."),
+            ("You usually do not start over.", "Your survey, soils report, and other reports can usually be reused "
+             "if they still fit the project. We tell you after we read your plans."),
+            ("We stay to the finish line.", "We stay on each later round of comments until the permit issues. We cannot "
              "promise how long the city takes to review."),
         ],
         after=("""    <div class="paper" style="margin-top:28px;color:var(--dark)">
@@ -710,7 +703,8 @@ PAGES.append(dict(
     faq=[
         faq("Can you take over a permit that stalled with someone else?"),
         new_faq("Do I have to start over?",
-                "Usually not. Your survey and reports carry over, and we build on the work already done where we "
+                "Usually not. Your survey and reports can be reused if they still fit the project, and we build on "
+                "the work already done where we "
                 "can. We tell you what has to be redrawn after we read your plans and the city's comments."),
         new_faq("What does a restart cost?",
                 "Stalled permits vary in how complete they are, so we price each restart after reading your plans "
@@ -753,9 +747,10 @@ PAGES.append(dict(
            ("2,000 sq ft house", "8 business days · $13K to $20K")],
     problem=dict(
         eyebrow="Sound familiar?",
-        h2="Most architects take months to draw a house.",
-        lead=('<p class="lead">You compare a few architects. The quotes are high, the schedules are long, and '
-              'architecture, structural, and energy work come as three bills from three firms.</p>'
+        h2="Months for drawings, before the city even looks.",
+        lead=('<p class="lead">Owners and builders tell us the same story. They compare a few architects, the '
+              'quotes are high, the schedules are long, and architecture, structural, and energy work come as '
+              'three bills from three firms.</p>'
               '<p class="lead" style="margin-bottom:0">What that costs depends on who you are.</p>'),
         cards=[
             ("If it is your home", [
@@ -803,10 +798,10 @@ PAGES.append(dict(
             + '\n        <div class="gfoot">Scope is confirmed in writing, before you pay.</div>\n      </div>',
             group("Duplex to fourplex, and more than one building")),
         cards=[
-            ("Days, not months", "Your permit-ready set in 8 to 10 business days from the day we start, by size."),
-            ("One contract", "Architecture, structural, MEP, and Title 24 in one fee range, not three firms."),
-            ("Less carry", "For builders and developers, every month cut between closing and permit is a month of "
-             "loan payments, taxes, and insurance you do not pay."),
+            ("Your set in 8 to 10 business days.", "Your permit-ready set is done 8 to 10 business days from the day we start, by size."),
+            ("One contract covers it.", "Architecture, structural, MEP, and Title 24 come in one fee range, not from three firms."),
+            ("Less waiting on drawings.", "For builders and developers, the drawing part of the wait is 8 to 10 "
+             "business days. The city's review is separate, so what you save depends on where your time goes today."),
         ],
         after="    " + ADDONS,
     ),
