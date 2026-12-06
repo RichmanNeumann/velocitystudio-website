@@ -218,6 +218,10 @@ const FT_BLOCKER_LABEL = { ready: 'Nothing, ready', ready_contractor: 'Nothing, 
 const FT_HELP_LABEL    = { cost: 'Cost ballpark', plan: 'Step-by-step plan', economics: 'Rent vs sell math', hire: 'Ready to start a permit set' };
 const FT_DOCS_LABEL    = { survey: 'Survey', soils: 'Soils or geotechnical report', arborist: 'Arborist report', plans: 'Existing plans or a permit set', comments: 'City plan check comments', none: 'None yet, or not sure' };
 const FT_RESTART_LABEL = { new: 'No, new project', stalled: 'YES - stalled, or needs a new designer', unsure: 'Not sure' };
+// Which page the homepage form was sent from (index.html LANDING; the segment
+// pages are built from index.html by scripts/build-segment-pages.py).
+const LANDING_LABEL = { home: 'Homepage', adu: 'ADU page (/adu)', 'fire-rebuild': 'Fire rebuild page (/fire-rebuild)', 'stalled-permit': 'Stalled permit page (/stalled-permit)', 'new-home': 'New home page (/new-home)' };
+function landingPage(b) { return String(b.landing_page || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40) || 'home'; }
 const FT_TIMING_LABEL = { within_2_weeks: 'Within 2 weeks', within_month: 'Within a month', '1_3_months': '1 to 3 months', not_sure: 'Not sure' };
 const FT_REASON_LABEL = { contractor_waiting: 'Contractor is waiting', moving_in: 'Someone is moving in', loan_sale_deadline: 'Loan or sale deadline', fire_rebuild: 'Fire rebuild', no_deadline: 'No deadline yet' };
 const FT_CONTR_LABEL  = { chosen: 'Chosen', getting_bids: 'Getting bids', not_yet: 'Not yet' };
@@ -342,6 +346,7 @@ module.exports = async (req, res) => {
       const rows = fast
         ? [
             ['Lead tier', (tier || '').toUpperCase() + ' (score ' + scored.score + ')' + (scored.pass ? ' - ready now' : '')],
+            ['Landing page', LANDING_LABEL[landingPage(b)] || landingPage(b)],
             ['Name', b.name], ['Email', email], ['Phone', b.phone || '-'],
             ['Address', b.address + (b.apn ? ' (APN ' + b.apn + ')' : '')],
             ['Sewer or septic', ({ sewer: 'City sewer', septic: 'Septic tank', unsure: 'Not sure' })[b.sewer] || '-'],
@@ -375,7 +380,9 @@ module.exports = async (req, res) => {
             ['Address', b.address], ['Scope', b.scope],
             srcRow,
           ];
-      const formName = fast ? 'Fast-track qualify form (homepage)' : 'Website lead form (developers)';
+      const formName = fast
+        ? 'Fast-track qualify form (' + (landingPage(b) === 'home' ? 'homepage' : (LANDING_LABEL[landingPage(b)] || landingPage(b))) + ')'
+        : 'Website lead form (developers)';
       if (personId) {
         const noteHtml = '<b>' + formName + '</b><br>' + rows.map((r) => '<b>' + esc(r[0]) + ':</b> ' + esc(r[1])).join('<br>');
         const nt = await pd('POST', '/v1/notes', { person_id: personId, content: noteHtml, pinned_to_person_flag: 1 });
@@ -400,6 +407,7 @@ module.exports = async (req, res) => {
           submission_id: crypto.createHash('sha256').update(email + '|' + (b.lead_created_at || '')).digest('hex').slice(0, 32),
           received_at: new Date().toISOString(),
           tier, score: scored.score, persona: b.persona || '', lead_value: fastTrackValue(b), pipedrive_person_id: personId,
+          landing_page: landingPage(b),
           utm: { utm_source: b.utm_source || '', utm_medium: b.utm_medium || '', utm_campaign: b.utm_campaign || '', utm_content: b.utm_content || '' },
           lead: { name: b.name || '', email, phone: b.phone || '' },
           project: {
@@ -433,3 +441,4 @@ module.exports.domainAcceptsMail = domainAcceptsMail;
 module.exports.phoneOk = phoneOk;
 module.exports.fastTrackValue = fastTrackValue;
 module.exports.ftUnblocked = ftUnblocked;
+module.exports.landingPage = landingPage;
