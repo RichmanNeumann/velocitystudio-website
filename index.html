@@ -1290,6 +1290,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   var STEP_LABEL = { 1: 'Step 1 of 2 · Your project', 2: 'Step 2 of 2 · Timing and contact' };
+  // Which page the form sits on: 'home' here; the segment landing pages
+  // (/adu, /fire-rebuild, /stalled-permit, /new-home, built from this file by
+  // scripts/build-segment-pages.py) set window.VS_LANDING in their <head>.
+  var LANDING = window.VS_LANDING || 'home';
 
   (function () {
     var form = document.getElementById('qualForm');
@@ -1502,7 +1506,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       fetch('/api/lead-capture', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
         body: JSON.stringify({
-          page: 'fast-track',
+          page: 'fast-track', landing_page: LANDING,
           name: d.name, email: d.email, phone: d.phone,
           address: d.address, street: d.street, apn: d.apn, sewer: d.sewer, city: d.city, state: d.state,
           owns: d.owns, project_type: d.project_type, detail: d.detail, stories: d.stories, size_text: d.size_text, scope_text: d.scope_text,
@@ -1524,10 +1528,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         // next rung (Richman moves the deal to Engaged in Pipedrive) is sent
         // server-side by api/pd-meta-webhook.js.
         if (inCA && typeof fbq === 'function') {
-          fbq('track', 'SubmitApplication', { content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start });
-          if (tier === 'high') fbq('track', 'Lead', { value: value, currency: 'USD', content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start });
+          fbq('track', 'SubmitApplication', { content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start, landing_page: LANDING });
+          if (tier === 'high') fbq('track', 'Lead', { value: value, currency: 'USD', content_name: tier, content_category: d.project_type, persona: d.persona, timing: d.start, landing_page: LANDING });
         }
-        if (typeof gtag === 'function') gtag('event', inCA ? 'qualify_form_submit' : 'qualify_out_of_state', { lead_score: score, lead_tier: tier, lead_value: value, persona: d.persona, project_type: d.project_type, start: d.start, blocker: d.blocker, owns: d.owns, state: d.state, help: d.help.join(','), docs: d.docs.join(','), restart: d.restart, unblocked: ftUnblocked(d) });
+        if (typeof gtag === 'function') gtag('event', inCA ? 'qualify_form_submit' : 'qualify_out_of_state', { landing_page: LANDING, lead_score: score, lead_tier: tier, lead_value: value, persona: d.persona, project_type: d.project_type, start: d.start, blocker: d.blocker, owns: d.owns, state: d.state, help: d.help.join(','), docs: d.docs.join(','), restart: d.restart, unblocked: ftUnblocked(d) });
 
         if (!inCA) {
           var el = document.getElementById('qualOosState');
