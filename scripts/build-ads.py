@@ -506,15 +506,80 @@ def build_S2(ratio):
         'Survey, soils report, arborist report or plans from an earlier designer. In our first email we check what your project needs and ask local firms for quotes on anything missing. ADUs, large additions and new homes across California. ' + R5_FEES)
 
 
+# ─── round six (Dec 5): LA fire rebuilds (Palisades, Malibu, Altadena) ────────
+# Claims match fire-rebuild.html word for word where possible: 8 to 10 business
+# days by size from the day we start, no size percent (the City and County limits
+# differ), no insurance or legal advice, no fixed fee. Images show the rebuild
+# ahead, never ruins.
+OUT6 = ROOT / 'ads' / 'round6'
+R6_URL = 'velocitystud.io/fire-rebuild'
+
+
+def build_F1(ratio):
+    """Ad F1: whole-house rebuild, ad C cadence. Three scenes and an end card."""
+    w, h = RATIOS[ratio]; segs = []
+    p = TMP / f'F1-{ratio}'; p.mkdir(exist_ok=True)
+    segs.append(scene(p, 's1', HOME / 'ad-f-frame.jpg', ['Planning your', 'rebuild?'], 4.0, w, h))
+    segs.append(scene(p, 's2', HOME / 'ad-f-lot.jpg', ['Permit-ready plans', 'in 8 to 10', 'business days.'], 5.0, w, h))
+    segs.append(scene(p, 's3', HOME / 'ad-c-stamp.jpg', ['Stamped by a California', 'licensed architect.'], 4.0, w, h))
+    save(card_text(w, h, 'We check your rebuild path first.',
+                   sub='We work in the Palisades, Malibu and Altadena. We check the like-for-like path for your parcel before you pay, and the city or county makes the final call. '
+                       'Business days count from the day we start, by home size. Fees follow local market rates.',
+                   cta='Get your permit path', url=R6_URL, bg=FOREST), p / 'end.png')
+    seg_from_png(p / 'end.png', 4.0, p / 'send.mp4', w, h); segs.append(p / 'send.mp4')
+    concat(segs, OUT6 / f'F1-rebuild-{ratio}.mp4')
+
+
+def build_F2(ratio):
+    """Ad F2: plain, text-led card. What we deliver for a rebuild, in three lines."""
+    w, h = RATIOS[ratio]
+    img = canvas(w, h, FOREST); d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = safe(w, h)
+    tall = h > w * 1.4
+    lines = ['Stamped by a California licensed architect.',
+             'Structural, MEP and Title 24 in one set.',
+             'We know the City and County rebuild paths.']
+    sq = h < w * 1.1
+    hs, bs, ns = int(w * (0.10 if tall else 0.072 if sq else 0.088)), int(w * (0.04 if not sq else 0.036)), int(w * (0.032 if not sq else 0.029))
+    # measure the block so it sits centered in the safe box
+    hf, bf, nf = font(hs), font(bs), font(ns, False)
+    head = wrap(d, 'Permit-ready rebuild drawings.', hf, x1 - x0)
+    bl = [wrap(d, t, bf, x1 - x0 - 70) for t in lines]
+    note = wrap(d, 'We check the like-for-like path for your parcel before you pay. Fees follow local market rates.', nf, x1 - x0)
+    gap_b = int(bs * (0.9 if tall else 0.3 if sq else 0.55))
+    total = (int(w * 0.03) + 40) + len(head) * int(hs * 1.06) + int(hs * 0.42) + 12 + (40 if sq else 60) \
+        + sum(len(b) * int(bs * 1.2) for b in bl) + gap_b * (len(bl) - 1) + 30 + len(note) * int(ns * 1.35) + (36 if sq else 60) + 110 + 50
+    y = max(y0, (y0 + y1 - total) // 2)
+    d.text((x0, y), 'PALISADES  ·  MALIBU  ·  ALTADENA', font=font(int(w * 0.03)), fill=TEAL_LT); y += int(w * 0.03) + 40
+    for ln in head:
+        d.text((x0, y), ln, font=hf, fill=WHITE); y += int(hs * 1.06)
+    y += int(hs * 0.42); gradient_bar(img, x0 + 12, x1 - 12, y); y += 12 + (40 if sq else 60)
+    for b in bl:
+        r = int(bs * 0.42); cy = y + int(bs * 0.7)
+        d.ellipse((x0, cy - r, x0 + 2 * r, cy + r), fill=TEAL)
+        d.line([(x0 + r * 0.5, cy), (x0 + r * 0.9, cy + r * 0.4), (x0 + r * 1.5, cy - r * 0.45)], fill=WHITE, width=max(3, r // 4))
+        for ln in b:
+            d.text((x0 + 70, y), ln, font=bf, fill=WHITE); y += int(bs * 1.2)
+        y += gap_b
+    y += 30 - gap_b
+    for ln in note:
+        d.text((x0, y), ln, font=nf, fill='#D9D4CA'); y += int(ns * 1.35)
+    by = max(y + 60, y1 - 190) if tall else y + (36 if sq else 60)
+    button(img, w // 2, by, 'Get your permit path')
+    f2 = font(int(w * 0.03), False)
+    d.text(((w - d.textlength(R6_URL, font=f2)) / 2, by + 134), R6_URL, font=f2, fill='#D9D4CA')
+    save(img, OUT6 / f'F2-text-{ratio}.jpg')
+
+
 BUILDERS = {'V1': build_V1, 'V2': build_V2, 'I1': build_I1, 'I2': build_I2, 'C': build_C, 'D': build_D, 'E': build_E,
-            'G': build_G, 'H': build_H, 'R': build_R, 'S': build_S, 'S2': build_S2}
+            'G': build_G, 'H': build_H, 'R': build_R, 'S': build_S, 'S2': build_S2, 'F1': build_F1, 'F2': build_F2}
 
 if __name__ == '__main__':
-    OUT.mkdir(parents=True, exist_ok=True); OUT3.mkdir(parents=True, exist_ok=True); OUT4.mkdir(parents=True, exist_ok=True); OUT5.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True); OUT3.mkdir(parents=True, exist_ok=True); OUT4.mkdir(parents=True, exist_ok=True); OUT5.mkdir(parents=True, exist_ok=True); OUT6.mkdir(parents=True, exist_ok=True)
     wanted = sys.argv[1:] or list(BUILDERS)
     for k in wanted:
         for ratio in RATIOS:
             BUILDERS[k](ratio)
             print('built', k, ratio, flush=True)
-    for f in sorted(list(OUT.iterdir()) + list(OUT3.iterdir()) + list(OUT4.iterdir()) + list(OUT5.iterdir())):
+    for f in sorted(list(OUT.iterdir()) + list(OUT3.iterdir()) + list(OUT4.iterdir()) + list(OUT5.iterdir()) + list(OUT6.iterdir())):
         print(f'  {f.name:22s} {f.stat().st_size // 1024:6d} KB')

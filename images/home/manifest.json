@@ -348,5 +348,19 @@
     "prompt_sha1": "c19393f51215",
     "generated_at": "2026-12-03T08:52:29",
     "bytes": 196492
+  },
+  "ad-f-frame.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "48418e8771d2",
+    "generated_at": "2026-12-05T21:38:01",
+    "bytes": 266789
+  },
+  "ad-f-lot.jpg": {
+    "model": "gemini-3-pro-image-preview",
+    "aspect": "9:16",
+    "prompt_sha1": "840a46439714",
+    "generated_at": "2026-12-05T21:38:13",
+    "bytes": 280565
   }
 }
