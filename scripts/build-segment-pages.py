@@ -380,7 +380,7 @@ PAGES.append(dict(
            ("Garage conversion", "5 business days · $6K to $9K")],
     problem=dict(
         eyebrow="Sound familiar?",
-        h2="You want the space soon. The drawings take months.",
+        h2="You want the space soon. The drawings should not take months.",
         lead=('<p class="lead">You want a unit for your parents, privacy for a grown child, or a place to rent '
               'out. Then the designer takes weeks to reply, the price moves, and nobody can tell you what the '
               'city will ask for.</p>'),
@@ -588,7 +588,7 @@ PAGES.append(dict(
         cta="Send us your stalled project",
     ),
     stops=[("Send what you have", "Plans, the city's comments, survey, reports"),
-           ("Usually 3 to 5 business days", "to pick up the open round. Stalled sets vary."),
+           ("Usually 3 to 5 business days", "to pick up the open round, depending on how complete the set is"),
            ("Then to the finish line", "We stay on it until the permit issues")],
     problem=dict(
         eyebrow="Sound familiar?",
@@ -747,7 +747,7 @@ PAGES.append(dict(
            ("2,000 sq ft house", "8 business days · $13K to $20K")],
     problem=dict(
         eyebrow="Sound familiar?",
-        h2="Months for drawings, before the city even looks.",
+        h2="Drawings for a house should not take months.",
         lead=('<p class="lead">Owners and builders tell us the same story. They compare a few architects, the '
               'quotes are high, the schedules are long, and architecture, structural, and energy work come as '
               'three bills from three firms.</p>'
