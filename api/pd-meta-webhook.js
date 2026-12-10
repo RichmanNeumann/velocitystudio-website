@@ -10,7 +10,16 @@
 //   Deal:   enters Terms Agreed (stage 10)      -> TermsAgreed       (computed value, falls back to flat)
 //   Deal:   resolved_outcome set to a DISQUALIFYING reason -> LeadDisqualified (value corrected to $0)
 //   Deal:   resolved_outcome set to a FROZEN reason        -> nothing sent (see below)
-//   Deal:   status changes to "won"             -> Purchase          (actual deal value)
+//   Deal:   won with value > 0, Purchase not yet sent -> Purchase (actual deal value)
+//           A won deal with value 0 or missing is held, not sent; the first
+//           later update that gives it a value > 0 sends it. If one update
+//           enters Terms Agreed and wins together, TermsAgreed then Purchase
+//           are both sent. See docs/capi-events.md.
+//
+// Every event carries a deterministic event_id (e.g. purchase-<dealId>) so
+// Meta deduplicates retries and near-simultaneous webhooks. Purchase uses the
+// deal's won_time as event_time and TermsAgreed its stage_change_time
+// (both fall back to now if missing or outside Meta's 7-day window).
 //
 // resolved_outcome splits into two kinds, and only one of them should ever
 // correct Meta's estimate down to $0:
@@ -166,17 +175,41 @@ function buildUserData(person) {
   return user_data;
 }
 
-async function sendCapiEvent(eventName, value, person) {
+// Meta rejects events older than 7 days; keep a margin under that.
+const MAX_EVENT_AGE_SEC = 7 * 24 * 3600 - 3600;
+
+// Pipedrive timestamps: v1 sends "YYYY-MM-DD HH:MM:SS" in UTC, v2 sends ISO.
+// Returns unix seconds, or null if missing, unparseable, in the future, or
+// too old for Meta to accept (caller falls back to now).
+function pdTimeToEventTime(t, nowSec) {
+  if (!t) return null;
+  let s = String(t).trim();
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/.test(s)) s = s.replace(' ', 'T') + 'Z';
+  const ms = Date.parse(s);
+  if (!Number.isFinite(ms)) return null;
+  const sec = Math.floor(ms / 1000);
+  const now = nowSec != null ? nowSec : Math.floor(Date.now() / 1000);
+  if (sec > now + 60 || now - sec > MAX_EVENT_AGE_SEC) return null;
+  return sec;
+}
+
+// Deterministic per event and object, so Meta dedupes repeats of the same event.
+function eventIdFor(eventName, id, suffix) {
+  return eventName.toLowerCase() + '-' + id + (suffix != null ? '-' + suffix : '');
+}
+
+async function sendCapiEvent(eventName, value, person, opts = {}) {
   const payload = {
     data: [{
       event_name: eventName,
-      event_time: Math.floor(Date.now() / 1000),
+      event_time: opts.eventTime || Math.floor(Date.now() / 1000),
       action_source: 'system_generated',
       event_source_url: 'https://velocitystud.io/start',
       user_data: buildUserData(person),
       custom_data: { currency: 'USD', value },
     }],
   };
+  if (opts.eventId) payload.data[0].event_id = opts.eventId;
   if (TEST_CODE) payload.test_event_code = TEST_CODE;
 
   console.log('[pd-meta-webhook] sending to PIXEL_ID=%s test_event_code=%s payload=%s',
@@ -215,7 +248,8 @@ async function handlePersonEvent(current, previous, res) {
   const putResult = await pd('PUT', '/v1/persons/' + current.id, { [P.lead_value_score]: value });
   console.log('[pd-meta-webhook] lead_value_score PUT result:', JSON.stringify(putResult).slice(0, 300));
 
-  const result = await sendCapiEvent('LeadQualityScored', value, current);
+  const result = await sendCapiEvent('LeadQualityScored', value, current,
+    { eventId: eventIdFor('LeadQualityScored', current.id, currScore) });
   console.log('[pd-meta-webhook] CAPI send result:', JSON.stringify(result).slice(0, 500));
   res.statusCode = result.ok ? 200 : 502;
   return res.end(JSON.stringify({ ok: result.ok, event: 'LeadQualityScored', value, meta: result.meta }));
@@ -231,29 +265,47 @@ async function handleDealEvent(current, previous, res) {
   const becameDisqualified = outcomeChanged && RESOLVED_OUTCOME.DISQUALIFIED.has(Number(current[D.resolved_outcome]));
   const becameFrozen       = outcomeChanged && RESOLVED_OUTCOME.FROZEN.has(Number(current[D.resolved_outcome]));
 
-  let eventName = null;
-  let needsPersonValue = false; // true when value should come from lead_value_score
-  if (becameWon)               { eventName = 'Purchase'; }
-  else if (becameDisqualified) { eventName = 'LeadDisqualified'; } // value forced to 0 below
-  else if (becameFrozen)       { /* frozen: paused, not disproven — send nothing */ }
-  else if (enteredTerms)       { eventName = 'TermsAgreed';   needsPersonValue = true; }
-  else if (enteredQualified)   { eventName = 'QualifiedLead'; needsPersonValue = true; }
-  else if (enteredEngaged)     { eventName = 'Lead';          needsPersonValue = true; }
+  const won = current.status === 'won';
+  const alreadySent = String(current[D.meta_event_sent] || '');
+  const sentSet = new Set(alreadySent.split(',').filter(Boolean));
+  const dealValue = Number(current.value || 0);
 
-  console.log('[pd-meta-webhook] deal event. id=%s stage %s->%s status %s->%s outcome %s->%s decided=%s frozen=%s',
-    current.id, previous.stage_id, current.stage_id, previous.status, current.status,
-    previous[D.resolved_outcome], current[D.resolved_outcome], eventName, becameFrozen);
-
-  if (!eventName) {
-    res.statusCode = 200;
-    return res.end(JSON.stringify({ ok: true, skipped: becameFrozen ? 'frozen outcome — no Meta correction sent' : 'no trigger' }));
+  // Planned events, in send order. Each: { name, needsPersonValue }.
+  const planned = [];
+  let held = null; // reason Purchase was held, for the response/log
+  if (becameDisqualified && !becameWon) {
+    planned.push({ name: 'LeadDisqualified' }); // value forced to 0 below
+  } else if (becameFrozen && !becameWon) {
+    /* frozen: paused, not disproven - send nothing */
+  } else {
+    if (enteredTerms)                       planned.push({ name: 'TermsAgreed',   needsPersonValue: true });
+    else if (enteredQualified && !becameWon) planned.push({ name: 'QualifiedLead', needsPersonValue: true });
+    else if (enteredEngaged && !becameWon)   planned.push({ name: 'Lead',          needsPersonValue: true });
+    // Purchase: on the win, or on a later update that changes a won deal's
+    // value, until Purchase has been sent once. $0 is held, never sent.
+    // (Value-change gating keeps unrelated edits to long-won deals from
+    // sending a Purchase they never had.)
+    const valueChanged = 'value' in previous && Number(previous.value || 0) !== dealValue;
+    if (won && (becameWon || valueChanged) && !sentSet.has('Purchase')) {
+      if (Number.isFinite(dealValue) && dealValue > 0) planned.push({ name: 'Purchase' });
+      else held = 'Purchase held: won deal has no value (> 0) yet';
+    }
   }
 
-  // Idempotency: skip if this event already sent for this deal.
-  const alreadySent = String(current[D.meta_event_sent] || '');
-  if (alreadySent.split(',').includes(eventName)) {
+  console.log('[pd-meta-webhook] deal event. id=%s stage %s->%s status %s->%s value=%s outcome %s->%s planned=%s held=%s frozen=%s',
+    current.id, previous.stage_id, current.stage_id, previous.status, current.status, current.value,
+    previous[D.resolved_outcome], current[D.resolved_outcome], planned.map((e) => e.name).join(',') || null, held, becameFrozen);
+
+  // Idempotency: drop events already sent for this deal.
+  const toSend = planned.filter((e) => !sentSet.has(e.name));
+
+  if (!toSend.length) {
     res.statusCode = 200;
-    return res.end(JSON.stringify({ ok: true, skipped: 'already sent ' + eventName }));
+    const skipped = becameFrozen ? 'frozen outcome - no Meta correction sent'
+      : held ? held
+      : planned.length ? 'already sent ' + planned.map((e) => e.name).join(',')
+      : 'no trigger';
+    return res.end(JSON.stringify({ ok: true, skipped }));
   }
 
   const pid = current.person_id && typeof current.person_id === 'object' ? current.person_id.value : current.person_id;
@@ -264,43 +316,57 @@ async function handleDealEvent(current, previous, res) {
   const personResp = await pd('GET', '/v1/persons/' + pid);
   const person = (personResp && personResp.data) || {};
 
-  // Engaged -> Lead is only for leads the pixel did not already count.
-  if (eventName === 'Lead' && String(person[P.lead_quality] || '').toLowerCase() === 'high') {
-    res.statusCode = 200;
-    return res.end(JSON.stringify({ ok: true, skipped: 'engaged, but the pixel already sent Lead (lead_quality high)' }));
-  }
-
   // Self-healing campaign attribution: copy the lead's UTMs onto the deal if
   // the deal doesn't have them yet. Independent of Meta-attributability.
   const utmPatch = {};
   UTM_KEYS.forEach((k) => { if (!current[D[k]] && person[P[k]]) utmPatch[D[k]] = person[P[k]]; });
   if (Object.keys(utmPatch).length) { await pd('PUT', '/v1/deals/' + current.id, utmPatch); }
 
-  let value;
-  if (eventName === 'Purchase') {
-    value = Number(current.value || 0);
-  } else if (eventName === 'LeadDisqualified') {
-    value = 0; // confirmed dead — correct the estimate down to its known final value
-    await pd('PUT', '/v1/persons/' + pid, { [P.lead_value_score]: value });
-  } else if (needsPersonValue) {
-    const scored = person[P.lead_value_score];
-    value = scored != null ? Number(scored) : (eventName === 'TermsAgreed' ? AGREED_VALUE : eventName === 'Lead' ? ENGAGED_VALUE : QL_VALUE);
-  }
+  const sentList = alreadySent ? alreadySent.split(',').filter(Boolean) : [];
+  const results = [];
+  for (const ev of toSend) {
+    const eventName = ev.name;
 
-  const result = await sendCapiEvent(eventName, value, person);
+    // Engaged -> Lead is only for leads the pixel did not already count.
+    if (eventName === 'Lead' && String(person[P.lead_quality] || '').toLowerCase() === 'high') {
+      results.push({ ok: true, event: eventName, skipped: 'engaged, but the pixel already sent Lead (lead_quality high)' });
+      continue;
+    }
 
-  if (result.ok) {
-    const sentList = alreadySent ? alreadySent + ',' + eventName : eventName;
+    let value;
+    let eventTime = null;
+    if (eventName === 'Purchase') {
+      value = dealValue;
+      eventTime = pdTimeToEventTime(current.won_time);
+    } else if (eventName === 'LeadDisqualified') {
+      value = 0; // confirmed dead - correct the estimate down to its known final value
+      await pd('PUT', '/v1/persons/' + pid, { [P.lead_value_score]: value });
+    } else if (ev.needsPersonValue) {
+      const scored = person[P.lead_value_score];
+      value = scored != null ? Number(scored) : (eventName === 'TermsAgreed' ? AGREED_VALUE : eventName === 'Lead' ? ENGAGED_VALUE : QL_VALUE);
+      if (eventName === 'TermsAgreed') eventTime = pdTimeToEventTime(current.stage_change_time);
+    }
+
+    const result = await sendCapiEvent(eventName, value, person,
+      { eventId: eventIdFor(eventName, current.id), eventTime });
+
+    if (!result.ok) {
+      results.push({ ok: false, event: eventName, meta_status: result.status, meta: result.meta });
+      break; // stop; a 502 makes Pipedrive retry, and already-recorded events are skipped then
+    }
+    sentList.push(eventName);
     await pd('PUT', '/v1/deals/' + current.id, {
-      [D.meta_event_sent]: sentList,
+      [D.meta_event_sent]: sentList.join(','),
       [D.meta_event_sent_at]: new Date().toISOString(),
     });
-    res.statusCode = 200;
-    return res.end(JSON.stringify({ ok: true, event: eventName, value, meta: result.meta }));
+    results.push({ ok: true, event: eventName, value, meta: result.meta });
   }
 
-  res.statusCode = 502;
-  return res.end(JSON.stringify({ ok: false, event: eventName, meta_status: result.status, meta: result.meta }));
+  const ok = results.every((r) => r.ok);
+  res.statusCode = ok ? 200 : 502;
+  const body = results.length === 1 ? { ...results[0] } : { ok, events: results };
+  if (held) body.held = held;
+  return res.end(JSON.stringify(body));
 }
 
 module.exports = async (req, res) => {
@@ -329,3 +395,6 @@ module.exports = async (req, res) => {
     return res.end(JSON.stringify({ ok: false, error: String(e) }));
   }
 };
+
+// Exposed for tests only (tests/pd-meta-webhook.test.js).
+module.exports._internal = { pdTimeToEventTime, eventIdFor, scoreToValue };
