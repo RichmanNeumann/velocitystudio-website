@@ -167,4 +167,5 @@ test('pdTimeToEventTime parses v1 and ISO, rejects stale and future', () => {
   assert.equal(pdTimeToEventTime('2026-12-11 11:00:00', now), null);
   assert.equal(pdTimeToEventTime(null, now), null);
   assert.equal(eventIdFor('LeadQualityScored', 7, 8), 'leadqualityscored-7-8');
+  assert.equal(eventIdFor('LeadQualityScored', 7, 'High Score/A+'), 'leadqualityscored-7-high-score-a-');
 });

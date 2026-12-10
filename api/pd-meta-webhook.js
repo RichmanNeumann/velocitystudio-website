@@ -195,7 +195,7 @@ function pdTimeToEventTime(t, nowSec) {
 
 // Deterministic per event and object, so Meta dedupes repeats of the same event.
 function eventIdFor(eventName, id, suffix) {
-  return eventName.toLowerCase() + '-' + id + (suffix != null ? '-' + suffix : '');
+  return eventName.toLowerCase() + '-' + id + (suffix != null ? '-' + String(suffix).toLowerCase().replace(/[^a-z0-9]+/g, '-') : '');
 }
 
 async function sendCapiEvent(eventName, value, person, opts = {}) {
